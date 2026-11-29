@@ -39,6 +39,9 @@ Tip: in the APK, sign in with email and password. Google sign-in may not open in
 🌐 Languages
 P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
 
+🔥 Streak Restores
+You get 3 Streak Restores every month. If you miss a day, P3RL offers to use one so your streak keeps going. Tap the streak counter on the stats screen to see how many are left.
+
 🖼️ Profile pictures
 When you pick a profile picture, drag it to move and pinch or use the slider to zoom, then tap Use picture.
 
