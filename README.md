@@ -54,7 +54,7 @@ Daily streak: every activity counts. Your first one each day adds +1 to your str
 Quests: Menu → Quests works like Elizabeth's requests. Tap Available to accept a quest and it shows In Progress. Only what you log after accepting counts. When it's done, tap Report for bonus points, and a harder quest of the same kind appears. Sort them by status with the Sort button.
 Time of day: like the game, your day goes from Early Morning to Late Night. The date, time of day and moon show in the top-right of the stats screen, and the time change scene plays when it changes. Set your school days, class times, breaks and vacations in Menu → System → Config → Schedule Settings.
 Undo: made a mistake? Tap Undo last on the main screen, or remove any entry in Menu → History.
-Menu (☰ top right):
+Menu (☰ top right): on Android phones the menu uses a still background so it doesn't flicker. You can turn the moving one on in Menu → System → Config → Animation Settings → Menu Background Video.
 Announcements: news and updates about the app
 Profile: your picture, banner, name, @username, description, ranks, and your Friends, Followers and Following
 Social Link: your friends as Social Links, with their Arcana and rank, including friends who don't use the app
@@ -62,7 +62,7 @@ Messages: chat with your friends
 Quests: this week's goals and your streak
 History: everything you logged, day by day
 Calendar: the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar.
-System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, your account and backups). Tap Tutorial or Config, or tap the big circle to open the highlighted one.
+System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, your account and backups)
 👥 Friends, Social Links and hangouts
 Open Menu → System → Config → Account & Data and sign in with Google or with email and a password. A new email creates an account automatically.
 Set up your profile: tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
