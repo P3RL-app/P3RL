@@ -1631,6 +1631,9 @@ body.bg #pitems .ww,body.bg .mpl .ww{animation-play-state:paused}
 .stkh{cursor:pointer}
 /* Android: keep the menu list from drifting (it can stutter on some phones) */
 .andr #pitems{animation:none!important}
+.pmn.vidon .pvi{visibility:hidden!important}
+.rmo .pvl.rdy.still,.andr .pvl.rdy.still{animation:none!important;will-change:auto}
+.rmo #pitems{animation:none!important}
 /* Android + Reduce Motion: the moving light shine painted through the menu letters (gradient text) flickers on some
    Android graphics chips (Redmi), so there the words are plain solid colour and nothing in the menu background is animated */
 .andr #pitems .pi:not(.sel) .ww,.andr .mpl .pi:not(.sel):not(.on) .ww,.rmo #pitems .pi:not(.sel) .ww,.rmo .mpl .pi:not(.sel):not(.on) .ww{animation:none!important;background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--tc,#8ff3ff)!important;color:var(--tc,#8ff3ff)!important}
@@ -1683,7 +1686,7 @@ body.bg #pitems .ww,body.bg .mpl .ww{animation-play-state:paused}
  setTimeout(close,4000);B.addEventListener('click',close)})();
 const IN_PV=false;
 /* Android: the moving menu video can jump between frames on some phones (e.g. Redmi), so on Android it is off unless switched on (per phone, setting 'avid') */
-const ANDR=/Android|; wv\)/i.test(navigator.userAgent||'');
+const ANDR=(()=>{const u=navigator.userAgent||'';try{if(navigator.userAgentData&&/android/i.test(navigator.userAgentData.platform||''))return true}catch(e){}return /Android|; wv\)|Adr\b|MIUI|XiaoMi|Redmi/i.test(u)||(/Linux/i.test(u)&&!/CrOS/i.test(u)&&(navigator.maxTouchPoints||0)>0)})();
 if(ANDR)document.documentElement.classList.add('andr');
 /*I18N-START*/
 const LANGS=[['en','English'],['es','Español'],['pt','Português'],['fr','Français'],['de','Deutsch'],['fil','Filipino'],['ja','日本語'],['ko','한국어']];
@@ -2689,14 +2692,15 @@ function mvSet(im,k,cb){mvGet(k).then(b=>{if(!b){if(k=='mvd'){mvBad=true;$('#mns
 let hapL=null;function hapTick(){try{if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hapL.appendChild(i);document.body.appendChild(hapL)}hapL.click()}catch(e){}}
 function HAPT(p){try{if(navigator.vibrate){navigator.vibrate(p);return}}catch(e){}const a=Array.isArray(p)?p:[p];let t=0;a.forEach((v,k)=>{if(k%2==0){if(t==0)hapTick();else setTimeout(hapTick,t)}t+=v})}
 const MVA=6.0;const MVS=()=>S.dv.mq===0?'img/menu.mp4':'img/menu_hq.mp4';let mvVBad=0;
-function mvVid(L){if(L._mv)return;L._mv=1;L.loop=false;L.muted=true;
- L.addEventListener('timeupdate',()=>{if(L.currentTime>=MVA+20)L.currentTime-=20});
- L.addEventListener('ended',()=>{L.currentTime=MVA;L.play().catch(()=>{})});
- if(L.requestVideoFrameCallback){const f=(n,m)=>{if(m.mediaTime>=MVA+19.97)L.currentTime=m.mediaTime-20;L.requestVideoFrameCallback(f)};L.requestVideoFrameCallback(f)}}
+function mvVid(L){if(L._mv)return;L._mv=1;L.loop=false;L.muted=true;let sk=0;
+ const jump=t=>{const n=performance.now();if(L.seeking||n-sk<1500)return;sk=n;try{L.currentTime=t}catch(e){}};
+ L.addEventListener('timeupdate',()=>{if(L.currentTime>=MVA+20)jump(L.currentTime-20)});
+ L.addEventListener('ended',()=>{jump(MVA);L.play().catch(()=>{})});
+ if(L.requestVideoFrameCallback){const f=(n,m)=>{if(m.mediaTime>=MVA+19.97&&m.mediaTime<MVA+21)jump(m.mediaTime-20);L.requestVideoFrameCallback(f)};L.requestVideoFrameCallback(f)}}
 /* Some Android phones (especially the APK's WebView) flicker when a <video> is layered under the menu: the picture jumps between frames.
    On Android the moving background starts OFF and the menu shows one still picture in a single layer. It can be turned back on in Config. */
 function vidOn(){return ANDR?S.dv.avid===1:S.dv.bgv!==0}
-function mvStillImg(){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(!I||!L)return;clearTimeout(mvT);
+function mvStillImg(){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(!I||!L)return;M.classList.remove('vidon');clearTimeout(mvT);
  try{L.pause()}catch(e){}L.classList.remove('rdy','still');L.removeAttribute('poster');if(L.getAttribute('src')){L.removeAttribute('src');try{L.load()}catch(e){}}
  const on=()=>{I.classList.add('rdy');M.classList.add('hasvid')};if(I.dataset.k=='mvl'&&I.getAttribute('src'))return on();I.dataset.k='mvl';mvSet(I,'mvl',on)}
 function mvShow(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(!I||!L)return;
@@ -2705,10 +2709,10 @@ function mvShow(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.query
  if(L.tagName=='VIDEO'&&!mvVBad&&vidOn()&&!RMO()){mvVid(L);L.classList.remove('still');L.removeAttribute('poster');
   if(L.getAttribute('src')!=MVS()){L.preload='auto';L.src=MVS()}
   if(fromStart){try{L.currentTime=0}catch(e){}}else if(!L.paused){M.classList.toggle('hasvid',mvOK);return}
-  const ok=()=>{mvOK=true;L.classList.add('rdy');I.classList.remove('rdy');M.classList.add('hasvid')};
+  const ok=()=>{mvOK=true;L.classList.add('rdy');I.classList.remove('rdy');M.classList.add('hasvid','vidon')};
   const p=L.play();if(p&&p.then)p.then(ok).catch(()=>{mvVBad=1;mvShowOld(fromStart)});else ok();return}
  mvShowOld(fromStart)}
-function mvShowOld(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(mvBad||!I||!L)return;
+function mvShowOld(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');M.classList.remove('vidon');if(mvBad||!I||!L)return;
  if(!fromStart&&mvU.mvd){M.classList.toggle('hasvid',mvOK);return}
  clearTimeout(mvT);L.classList.remove('rdy');I.classList.remove('rdy');
  mvSet(I,'mvd',()=>{mvOK=true;I.classList.add('rdy');M.classList.add('hasvid');mvT=setTimeout(()=>mvLoop(L,()=>{L.classList.add('rdy');setTimeout(()=>I.classList.remove('rdy'),120)}),MV_INTRO-120)})}
@@ -3504,7 +3508,7 @@ async function cloudUse(ref){try{const snap=await ref.get();CREF=ref;const c=sna
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2026.11.30-1606';
+var APPVER='2026.11.30-1623';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
