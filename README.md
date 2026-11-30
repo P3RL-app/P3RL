@@ -62,7 +62,7 @@ Messages: chat with your friends
 Quests: this week's goals and your streak
 History: everything you logged, day by day
 Calendar: the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar.
-System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, your account and backups)
+System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, your account and backups). Tap Tutorial or Config, or tap the big circle to open the highlighted one.
 👥 Friends, Social Links and hangouts
 Open Menu → System → Config → Account & Data and sign in with Google or with email and a password. A new email creates an account automatically.
 Set up your profile: tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
