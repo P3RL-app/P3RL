@@ -68,7 +68,7 @@ Open Menu → System → Config → Account & Data and sign in with Google or wi
 Set up your profile: tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
 Pick your Arcana card in Menu → Profile.
 Go to Menu → Social Link, search your friend's @username and tap Add. They accept it on their own phone, and the "I am thou" scene plays as your new Social Link begins.
-Did something together? Tap the FRIEND tab on the left edge of the screen, pick the friend and what you did, and tap Send. Your friend gets a pop-up on their phone and taps Confirm. Then you both get the activity plus a +2 Charm bonus. Invites run out after 15 minutes. Every confirmed hangout grows your Social Link, up to MAX at Rank 10.
+Did something together? Tap the FRIEND tab on the left edge of the screen, pick the friend and tap Send. Your friend gets a pop-up on their phone and taps Confirm. Every hangout gives your Social Link +3 points, up to MAX at Rank 10. Working on a social stat is optional: pick an activity and you both get its points too, or leave it on "No, just hang out" to only grow your bond. Invites run out after 15 minutes.
 Friends not on P3RL: in Menu → Social Link, tap + New Social Link to add someone who doesn't use the app. Pick their name, picture and Arcana. Hangouts with them count right away, no confirming needed, and their Social Link ranks up just the same. Tap Edit on their Social Link to change or delete them.
 💬 Messages
 Menu → Messages: tap a friend to open your chat. You get a banner when someone texts you.
