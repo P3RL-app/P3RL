@@ -11,3 +11,5 @@ NOTES*.md
 CLAUDE.md
 .env
 .DS_Store
+ios/P3RL.xcodeproj/
+build/
