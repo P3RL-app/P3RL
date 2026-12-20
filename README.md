@@ -66,10 +66,11 @@ System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, you
 👥 Friends, Social Links and hangouts
 Open Menu → System → Config → Account & Data and sign in with Google or with email and a password. A new email creates an account automatically.
 Set up your profile: tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
-Pick your Arcana card in Menu → Profile.
+Pick your Arcana card in Menu → Profile. All 22 Arcana are there, plus The Universe (XXI).
 Go to Menu → Social Link, search your friend's @username and tap Add. They accept it on their own phone, and the "I am thou" scene plays as your new Social Link begins.
 Did something together? Tap the FRIEND tab on the left edge of the screen, pick the friend and tap Send. Your friend gets a pop-up on their phone and taps Confirm. Every hangout gives your Social Link +3 points, up to MAX at Rank 10. Working on a social stat is optional: pick an activity and you both get its points too, or leave it on "No, just hang out" to only grow your bond. Invites run out after 15 minutes.
 Friends not on P3RL: in Menu → Social Link, tap + New Social Link to add someone who doesn't use the app. Pick their name, picture and Arcana. Hangouts with them count right away, no confirming needed, and their Social Link ranks up just the same. Tap Edit on their Social Link to change or delete them.
+Reverse a Social Link: open it and tap Reverse. The card turns upside down and the link keeps its rank, but it can't rank up until you tap Restore Social Link. Reversing is always your choice: nothing reverses by itself.
 💬 Messages
 Menu → Messages: tap a friend to open your chat. You get a banner when someone texts you.
 Tap any message to react, reply, edit your own message or copy it.
