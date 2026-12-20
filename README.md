@@ -36,6 +36,12 @@ Open the file. If Android says it can't install unknown apps, tap Settings, turn
 Tap Install, then Open.
 The APK opens the same website inside an app window, so it always shows the newest version. Your phone may warn that the app is from an unknown developer. That's normal for apps from outside Google Play.
 Tip: in the APK, sign in with email and password. Google sign-in may not open inside it.
+
+iPhone IPA (optional)
+Prefer an app file on iPhone? Download P3RL.ipa here: https://github.com/P3RL-app/P3RL/releases/download/ios/P3RL.ipa
+Install it from a computer with Sideloadly or AltStore, using your own Apple ID. On iOS 16 or newer, turn on Developer Mode (Settings → Privacy & Security) when your iPhone asks.
+With a free Apple ID the app stops opening after 7 days. Install it again the same way to refresh it.
+Like the APK, the IPA opens the same website inside an app window, so it always shows the newest version. Sign in with email and password there: Google sign-in may not open inside it.
 🌐 Languages
 P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
 
