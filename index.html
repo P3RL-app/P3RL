@@ -176,7 +176,7 @@ input,select,textarea{width:100%;padding:13px;background:#12131f;border:2px soli
 .slwarn button{background:#fff!important;color:#000;border:0;padding:7px 12px!important;min-height:0!important;font-weight:900}
 .sltag{display:inline-block;margin:6px 0 10px;font:900 italic 40px/1 'Barlow',sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:3px 3px 0 #0b1a6e}
 .slside{position:absolute;right:-12px;top:140px;writing-mode:vertical-rl;font:900 italic 86px/1 'Barlow',sans-serif;color:rgba(230,236,255,.18);letter-spacing:-.02em;pointer-events:none;white-space:nowrap}
-.sll{position:relative;transform:rotate(-2.5deg);transform-origin:0 0;padding-right:18px}
+.sll{position:relative;transform:skewY(-2.5deg);transform-origin:0 0;padding-right:18px}   /* skew, not rotate: a rotated block slides right with every row, and long lists lost their rank numbers */
 .slr{display:block;width:100%;margin:0 0 9px;padding:0!important;min-height:0!important;background:none!important;border:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .slt{display:flex;align-items:center;gap:10px;background:#8df4ff;color:#05060c;padding:5px 14px 4px 8px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);transition:background .12s}
 .slno{flex:none;min-width:34px;height:30px;padding:0 4px;display:flex;align-items:center;justify-content:center;background:#fff;color:#05060c;border:2px solid #05060c;font:700 19px/1 'EB Garamond',Georgia,serif;transform:skewX(-8deg)}
@@ -3575,7 +3575,7 @@ async function cloudUse(ref){try{const snap=await ref.get();CREF=ref;const d=sna
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2026.12.22-0510';
+var APPVER='2026.12.22-0550';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
