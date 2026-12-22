@@ -2319,7 +2319,7 @@ function olSave(){const d=RF.olE||{},name=(d.name||'').trim().slice(0,24),bio=(d
  const isNew=RF.ole=='new';let o;if(isNew){o={id:Date.now().toString(36),name,av:d.av||'',arc:d.arc,bio,n:0,t:Date.now()};olAll().push(o)}else{o=olGet(RF.ole);if(!o){RF.ole=null;return renderMenu()}Object.assign(o,{name,av:d.av||'',arc:d.arc,bio})}
  const uid=OLP+o.id;RF.ole=null;RF.olE=null;RF.oldel=null;save();olSync();RF.slv=uid;RF.sls=uid;RF.sldir=1;
  if(isNew){renderMenu();menuClose(true);slQ({kind:'new',uid})}else{toast('Saved');renderMenu()}}
-function olDel(u){S.ol=olAll().filter(o=>OLP+o.id!=u);delete RF.prof[u];RF.oldel=null;RF.ole=null;RF.olE=null;RF.slv=null;RF.sls=null;save();toast('Social Link deleted');renderMenu()}
+function olDel(u){S.olx=Object.assign(S.olx||{},{[u.slice(OLP.length)]:1});S.ol=olAll().filter(o=>OLP+o.id!=u);delete RF.prof[u];RF.oldel=null;RF.ole=null;RF.olE=null;RF.slv=null;RF.sls=null;save();toast('Social Link deleted');renderMenu()}
 /* a hangout with someone who isn't on the app counts at once: Social Link +3, plus the activity's points if one was picked */
 function olHang(u,sc){const o=olGet(u);if(!o)return;if(busy)return toast('One moment…');const r1=slRank(slEff(u,o.n|0));o.n=(o.n|0)+1;o.last=Date.now();const r2=slRank(slEff(u,o.n));
  const a=sc.a.filter(x=>x[1]>0).map(x=>[x[0],x[1]]);olSync();menuClose(true);
@@ -3583,18 +3583,22 @@ document.addEventListener('pointerup',e=>{if(e.target.id!=='hot')return;const n=
  if(hotN>=6){hotN=0;if(!isOwner())return;if(S.dev){S.dev=0;save();ownerUI();toast('Owner tools off')}else pkOpen()}});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(!busy)hub()},150)});
 /* ---- account save: newest copy wins ---- */
-const cPack=()=>({rv:S.rv||{},qx:S.qx||null,ol:S.ol||[],sr:S.sr||[],srU:S.srU||null,cal:S.cal||{},calw:S.calw||[],efav:S.efav||[],sch:S.sch||null,jobs:S.jobs||[],p:S.p,u:S.u,h:S.h.slice(-200),f:S.f,sl:S.sl||{},slT0:S.slT0||0,hd:(S.hd||[]).slice(-200),bu:S.bu.slice(-60),prev:S.prev,dev:S.dev,dv:{spd:S.dv.spd,sfx:S.dv.sfx,pm:S.dv.pm,vol:S.dv.vol,vib:S.dv.vib,bgmv:S.dv.bgmv,sev:S.dv.sev,vov:S.dv.vov,tspd:S.dv.tspd,rmo:S.dv.rmo,mq:S.dv.mq,fxs:S.dv.fxs,fxw:S.dv.fxw,cpm:S.dv.cpm,swp:S.dv.swp,dconf:S.dv.dconf,mix:S.dv.mix,mus:S.dv.mus,musv:S.dv.musv,hz:S.dv.hz,oz:S.dv.oz,lz:S.dv.lz,bg:S.dv.bg,pip:S.dv.pip,clip:S.dv.clip,snd:S.dv.snd,tsrc:S.dv.tsrc},t:S.t||0});
+const cPack=()=>({rv:S.rv||{},qx:S.qx||null,ol:S.ol||[],olx:S.olx||{},sr:S.sr||[],srU:S.srU||null,cal:S.cal||{},calw:S.calw||[],efav:S.efav||[],sch:S.sch||null,jobs:S.jobs||[],p:S.p,u:S.u,h:S.h.slice(-200),f:S.f,sl:S.sl||{},slT0:S.slT0||0,hd:(S.hd||[]).slice(-200),bu:S.bu.slice(-60),prev:S.prev,dev:S.dev,dv:{spd:S.dv.spd,sfx:S.dv.sfx,pm:S.dv.pm,vol:S.dv.vol,vib:S.dv.vib,bgmv:S.dv.bgmv,sev:S.dv.sev,vov:S.dv.vov,tspd:S.dv.tspd,rmo:S.dv.rmo,mq:S.dv.mq,fxs:S.dv.fxs,fxw:S.dv.fxw,cpm:S.dv.cpm,swp:S.dv.swp,dconf:S.dv.dconf,mix:S.dv.mix,mus:S.dv.mus,musv:S.dv.musv,hz:S.dv.hz,oz:S.dv.oz,lz:S.dv.lz,bg:S.dv.bg,pip:S.dv.pip,clip:S.dv.clip,snd:S.dv.snd,tsrc:S.dv.tsrc},t:S.t||0});
 function cloudPush(now){if(!CREF)return;cDirty=1;clearTimeout(cTm);cTm=setTimeout(async()=>{if(cBusy){cloudPush();return}cBusy=1;cDirty=0;try{await CREF.set(cPack())}catch(e){}cBusy=0;if(cDirty)cloudPush()},now?0:700)}
 async function cloudInit(){}
-/* newest copy wins: this phone vs. the online save */
+/* custom Social Links from both copies are combined (more hangouts wins); ones deleted on either side (olx) stay deleted */
+function olMerge(a,b,x){const m=new Map();(a||[]).concat(b||[]).forEach(o=>{const q=m.get(o.id);if(!x[o.id]&&(!q||(o.n|0)>(q.n|0)))m.set(o.id,{...o})});return [...m.values()]}
+/* newest copy wins: this phone vs. the online save. An empty save (a fresh install) never replaces one with progress in it, whichever is newer */
 async function cloudUse(ref){try{const snap=await ref.get();CREF=ref;const c=snap.exists?snap.data():null;
- if(c&&c.p&&(c.t||0)>(S.t||0)){S.p={...c.p};S.u=(c.u||[]).map(x=>({...x}));S.h=(c.h||[]).map(x=>({...x}));S.f=(c.f||S.f||[]).map(x=>({...x}));S.bu=[...(c.bu||S.bu||[])];S.hd=[...new Set([...(S.hd||[]),...(c.hd||[])])];S.sl=Object.assign({},c.sl||{},S.sl||{});S.slT0=Math.min(S.slT0||Infinity,c.slT0||Infinity);if(S.slT0===Infinity)S.slT0=0;S.prev=c.prev?{...c.prev}:null;S.dev=c.dev||0;if(c.qx)S.qx=c.qx;if(c.rv)S.rv=c.rv;if(c.ol)S.ol=c.ol;if(c.sr)S.sr=c.sr;if(c.srU)S.srU=c.srU;if(c.cal)S.cal=c.cal;if(c.calw)S.calw=c.calw;if(c.efav)S.efav=c.efav;if(c.sch)S.sch=c.sch;if(c.jobs)S.jobs=c.jobs;{const kb=S.dv.bgv;S.dv=Object.assign(S.dv,c.dv||{});S.dv.bgv=kb}S.t=c.t;
-  try{localStorage.setItem('p3s',JSON.stringify(S))}catch(e){}if(!busy){hub();lst();ownerUI()}setTimeout(()=>srOffer(),1200)}
- else if(!c||(S.t||0)>(c.t||0))cloudPush(1)}catch(e){}}
+ const none=v=>!(v.p.c+v.p.g+v.p.a)&&!['h','u','ol'].some(k=>(v[k]||[]).length),blank=none(S),olx=Object.assign({},(c&&c.olx)||{},S.olx||{}),ol=olMerge(S.ol,c&&c.ol,olx),mine=ol.length!=((c&&c.ol)||[]).length;S.olx=olx;
+ if(c&&c.p&&(blank||(!none(c)&&(c.t||0)>(S.t||0)))){try{if(!blank)localStorage.setItem('p3s_old',JSON.stringify(S))}catch(e){}   /* the copy being replaced is kept on this phone */
+  S.p={...c.p};S.u=(c.u||[]).map(x=>({...x}));S.h=(c.h||[]).map(x=>({...x}));S.f=(c.f||S.f||[]).map(x=>({...x}));S.bu=[...(c.bu||S.bu||[])];S.hd=[...new Set([...(S.hd||[]),...(c.hd||[])])];S.sl=Object.assign({},c.sl||{},S.sl||{});S.slT0=Math.min(S.slT0||Infinity,c.slT0||Infinity);if(S.slT0===Infinity)S.slT0=0;S.prev=c.prev?{...c.prev}:null;S.dev=c.dev||0;if(c.qx)S.qx=c.qx;if(c.rv)S.rv=c.rv;S.ol=ol;if(c.sr)S.sr=c.sr;if(c.srU)S.srU=c.srU;if(c.cal)S.cal=c.cal;if(c.calw)S.calw=c.calw;if(c.efav)S.efav=c.efav;if(c.sch)S.sch=c.sch;if(c.jobs)S.jobs=c.jobs;{const kb=S.dv.bgv;S.dv=Object.assign(S.dv,c.dv||{});S.dv.bgv=kb}S.t=c.t;
+  try{localStorage.setItem('p3s',JSON.stringify(S))}catch(e){}if(mine)cloudPush(1);if(!busy){hub();lst();ownerUI();if($('#mns').classList.contains('on')&&mTab=='l')renderMenu()}setTimeout(()=>srOffer(),1200)}
+ else{S.ol=ol;try{localStorage.setItem('p3s',JSON.stringify(S))}catch(e){}if(mine||!c||!c.p||none(c)||(S.t||0)>(c.t||0))cloudPush(1)}}catch(e){}}
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2026.12.20-2203';
+var APPVER='2026.12.22-0425';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
