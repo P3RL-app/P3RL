@@ -69,6 +69,7 @@ Good to know:
 - **Reminders:** calendar and shift reminders arrive as iPhone notifications even while P3RL is closed. Allow notifications when your iPhone asks.
 - **Vibration:** buttons, menus and big moments vibrate. Turn it off in Menu → System → Config → Game System Settings → Vibration.
 - **Installed the IPA before 10 PM on December 22, 2026?** Install it once more to get reminders and vibration.
+- **New logo:** the app icon only changes when you install the newest IPA over the old one. Don't delete the old app first, so your save stays on the phone.
 
 ## 🌐 Languages
 
@@ -96,7 +97,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Rank up:** enough points raises a stat to the next rank, up to rank 6, with the big rank-up animation.
 - **Daily streak:** every activity counts. Your first one each day adds +1 to your streak and the streak scene plays. Your streak is shown in the top-left of the stats screen. A grey flame means you haven't logged anything today yet.
 - **Quests:** Menu → Quests works like Elizabeth's requests. Tap Available to accept a quest and it shows In Progress. Only what you log after accepting counts. When it's done, tap Report for bonus points, and a harder quest of the same kind appears. Sort them by status with the Sort button.
-- **Time of day:** like the game, your day goes from Early Morning to Late Night. The date, time of day and moon show in the top-right of the stats screen, and the time change scene plays when it changes. Set your school days, class times, breaks and vacations in Menu → System → Config → Schedule Settings.
+- **Time of day:** like the game, your day goes from Early Morning to Late Night. The date, time of day and moon show in the top-right of the stats screen, and the time change scene plays when it changes. A new day starts with its own scene: at midnight, or the first time you open P3RL that day. It shows the date, the real moon and your days off in red. Set your school days, class times, breaks and vacations in Menu → System → Config → Schedule Settings.
 - **Undo:** made a mistake? Tap Undo last on the main screen, or remove any entry in Menu → History.
 - **Menu:** it looks and moves like the game's pause menu. On Android phones the menu uses a still background so it doesn't flicker. You can turn the moving one on in Menu → System → Config → Animation Settings → Menu Background Video.
 - **Announcements:** news and updates about the app
