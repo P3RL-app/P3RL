@@ -1,4 +1,5 @@
 import UIKit
+import UserNotifications
 import WebKit
 
 // P3RL for iPhone: a full-screen web view of the P3RL web app, so it always runs the newest version.
@@ -15,7 +16,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 }
 
-final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate {
+final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private let home = URL(string: "https://p3rl-app.github.io/P3RL/")!
     private var webView: WKWebView!
     private var popups: [WKWebView] = []
@@ -25,6 +26,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
         config.websiteDataStore = .default()
+        config.userContentController.add(self, name: "p3rem")
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -85,6 +87,29 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         a.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
         a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
         present(a, animated: true)
+    }
+
+    // Calendar and shift reminders: P3RL sends the next two weeks, iOS shows them even while the app is closed.
+    func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "p3rem", message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == home.host,
+              let list = (message.body as? [String: Any])?["list"] as? [[String: Any]] else { return }
+        let center = UNUserNotificationCenter.current()
+        center.removeAllPendingNotificationRequests()
+        guard !list.isEmpty else { return }
+        center.requestAuthorization(options: [.alert, .sound]) { allowed, _ in
+            guard allowed else { return }
+            for item in list.prefix(60) {
+                guard let id = item["id"] as? String, let at = (item["at"] as? NSNumber)?.doubleValue,
+                      let title = item["title"] as? String, let body = item["body"] as? String else { continue }
+                let wait = at / 1000 - Date().timeIntervalSince1970
+                guard wait > 1 else { continue }
+                let content = UNMutableNotificationContent()
+                content.title = title
+                content.body = body
+                content.sound = .default
+                center.add(UNNotificationRequest(identifier: id, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: wait, repeats: false)))
+            }
+        }
     }
 
     // If iOS stops the page in the background, load it again.

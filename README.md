@@ -41,7 +41,8 @@ iPhone IPA (optional)
 Prefer an app file on iPhone? Download P3RL.ipa here: https://github.com/P3RL-app/P3RL/releases/download/ios/P3RL.ipa
 Install it from a computer with Sideloadly or AltStore, using your own Apple ID. On iOS 16 or newer, turn on Developer Mode (Settings → Privacy & Security) when your iPhone asks.
 With a free Apple ID the app stops opening after 7 days. Install it again the same way to refresh it.
-Like the APK, the IPA opens the same website inside an app window, so it always shows the newest version. Sign in with email and password there: Google sign-in may not open inside it.
+Like the APK, the IPA opens the same website inside an app window, so it always shows the newest version by itself. Sign in with email and password there: Google sign-in may not open inside it.
+Reminders in the IPA: calendar and shift reminders arrive as iPhone notifications even while P3RL is closed. Allow notifications when your iPhone asks. If you installed the IPA before December 22, 2026, install it once more to get this.
 🌐 Languages
 P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
 
@@ -76,15 +77,15 @@ Pick your Arcana card in Menu → Profile. All 22 Arcana are there, plus The Uni
 Go to Menu → Social Link, search your friend's @username and tap Add. They accept it on their own phone, and the "I am thou" scene plays as your new Social Link begins.
 Did something together? Tap the FRIEND tab on the left edge of the screen, pick the friend and tap Send. Your friend gets a pop-up on their phone and taps Confirm. Every hangout gives your Social Link +3 points, up to MAX at Rank 10. Working on a social stat is optional: pick an activity and you both get its points too, or leave it on "No, just hang out" to only grow your bond. Invites run out after 15 minutes.
 Friends not on P3RL: in Menu → Social Link, tap + New Social Link to add someone who doesn't use the app. Pick their name, picture and Arcana. Hangouts with them count right away, no confirming needed, and their Social Link ranks up just the same. Tap Edit on their Social Link to change or delete them.
-Reverse a Social Link: open it and tap Reverse. The card turns upside down and the link keeps its rank, but it can't rank up until you tap Restore Social Link. Reversing is always your choice: nothing reverses by itself.
+Reverse a Social Link: open it and tap Reverse. The card turns upside down and the link keeps its rank, but it can't rank up until you tap Restore Social Link. Both have their own scene and sound. Reversing is always your choice: nothing reverses by itself.
 💬 Messages
 Menu → Messages: tap a friend to open your chat. You get a banner when someone texts you.
 Tap any message to react, reply, edit your own message or copy it.
 + adds a picture. Inside the message box are GIFs (search, Trending, categories, Favorites and Recent), stickers you make yourself, and emojis, including Favorites (hold any emoji to add it) and your own custom emojis. When you make one you can share it to Community Emojis so everyone can use it. Custom emojis in your description show for everyone. Tap a friend's custom emoji to add it to your set.
 💾 Your progress
 Your progress is saved on your phone and stays after you close the app.
-Sign in and it's also saved to your account. If you change phones or delete the app, just sign in again and everything comes back.
-No account? Use Menu → System → Config → Account & Data → Copy backup to save it as text, and Paste backup to bring it back.
+Sign in and it's also saved to your account. If you change phones or delete the app, just sign in again and everything comes back. If a save can't go online, P3RL tells you.
+No account? Use Menu → System → Config → Account & Data → Copy backup to save everything as text (custom Social Links, calendar and jobs too), and Paste backup to bring it back.
 
 What friends can see: your picture, banner, name, @username, description and your three ranks. Your points and your history stay private.
 
