@@ -46,6 +46,9 @@ Reminders in the IPA: calendar and shift reminders arrive as iPhone notification
 🌐 Languages
 P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
 
+🌙 Dark mode
+Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mode.
+
 🔥 Streak Restores
 You get 3 Streak Restores every month. If you miss a day, P3RL offers to use one so your streak keeps going. Tap the streak counter on the stats screen to see how many are left.
 
@@ -68,8 +71,8 @@ Social Link: your friends as Social Links, with their Arcana and rank, including
 Messages: chat with your friends
 Quests: this week's goals and your streak
 History: everything you logged, day by day
-Calendar: the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
-System: the Tutorial and Config (sound, volumes, text speed, sizes, effects, your account and backups)
+Calendar: the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar. The circles are the real moon, like in the game: yellow is a full moon, half-filled is a half moon, and an empty ring is a new moon. Tap the day to see its name. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
+System: the Tutorial and Config (sound, volumes, text speed, sizes, dark mode, effects, your account and backups)
 👥 Friends, Social Links and hangouts
 Open Menu → System → Config → Account & Data and sign in with Google or with email and a password. A new email creates an account automatically.
 Set up your profile: tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
@@ -107,5 +110,7 @@ Keep the folders next to index.html.
 Want to follow me? My username is @yanaibenda_. Search it in Menu → Social Link and tap Follow on my profile.
 
 ⚠️ Note
+
+Fonts: the text, label and calendar fonts are adapted from Libertinus Sans, Saira and Geist (SIL Open Font License 1.1).
 
 This is a free, non-commercial fan project. It is not made by, sponsored by or connected to ATLUS or SEGA. Persona 3 Reload and its artwork, sounds and style belong to © ATLUS © SEGA.
