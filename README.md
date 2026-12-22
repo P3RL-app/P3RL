@@ -66,7 +66,9 @@ Good to know:
 
 - **7 days:** with a free Apple ID the app stops opening after 7 days. Install it again the same way to refresh it.
 - **Updates:** the IPA opens the website inside an app window, so it always shows the newest version by itself.
-- **Reminders:** calendar and shift reminders arrive as iPhone notifications even while P3RL is closed. Allow notifications when your iPhone asks. If you installed the IPA before December 22, 2026, install it once more to get this.
+- **Reminders:** calendar and shift reminders arrive as iPhone notifications even while P3RL is closed. Allow notifications when your iPhone asks.
+- **Vibration:** buttons, menus and big moments vibrate. Turn it off in Menu → System → Config → Game System Settings → Vibration.
+- **Installed the IPA before 10 PM on December 22, 2026?** Install it once more to get reminders and vibration.
 
 ## 🌐 Languages
 
@@ -103,7 +105,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Messages:** chat with your friends
 - **Quests:** your requests and your streak
 - **History:** everything you logged, day by day
-- **Calendar:** the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar. The circles are the real moon, like in the game: yellow is a full moon, half-filled is a half moon, and an empty ring is a new moon. Tap the day to see its name. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
+- **Calendar:** the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show a small white sun (day shift) or moon (night shift). The circles are the real moon, like in the game: yellow is a full moon, half-filled is a half moon, and an empty ring is a new moon. Tap the day to see its name. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
 - **System:** the Tutorial and Config (sound, volumes, text speed, sizes, dark mode, effects, your account and backups)
 
 ## 👥 Friends, Social Links and hangouts

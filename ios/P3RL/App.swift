@@ -20,6 +20,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let home = URL(string: "https://p3rl-app.github.io/P3RL/")!
     private var webView: WKWebView!
     private var popups: [WKWebView] = []
+    private let tick = UISelectionFeedbackGenerator()
+    private let taps = [UIImpactFeedbackGenerator(style: .light), UIImpactFeedbackGenerator(style: .medium), UIImpactFeedbackGenerator(style: .heavy)]
 
     override func loadView() {
         let config = WKWebViewConfiguration()
@@ -27,6 +29,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.mediaTypesRequiringUserActionForPlayback = []
         config.websiteDataStore = .default()
         config.userContentController.add(self, name: "p3rem")
+        config.userContentController.add(self, name: "p3hap")
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -89,9 +92,26 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         present(a, animated: true)
     }
 
-    // Calendar and shift reminders: P3RL sends the next two weeks, iOS shows them even while the app is closed.
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
-        guard message.name == "p3rem", message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == home.host,
+        guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == home.host else { return }
+        if message.name == "p3hap" { vibrate(message) } else { remind(message) }
+    }
+
+    // Vibration: 0 is a tiny tick, 1 a light tap, 2 a medium one, 3 a heavy one.
+    private func vibrate(_ message: WKScriptMessage) {
+        guard let level = (message.body as? NSNumber)?.intValue, (0...3).contains(level) else { return }
+        if level == 0 {
+            tick.selectionChanged()
+            tick.prepare()
+        } else {
+            taps[level - 1].impactOccurred()
+            taps[level - 1].prepare()
+        }
+    }
+
+    // Calendar and shift reminders: P3RL sends the next two weeks, iOS shows them even while the app is closed.
+    private func remind(_ message: WKScriptMessage) {
+        guard message.name == "p3rem",
               let list = (message.body as? [String: Any])?["list"] as? [[String: Any]] else { return }
         let center = UNUserNotificationCenter.current()
         center.removeAllPendingNotificationRequests()
