@@ -17,6 +17,8 @@ The IPA is on the [Releases page](https://github.com/P3RL-app/P3RL/releases/tag/
 
 P3RL is built for a phone screen held upright. It opens on a computer, but the layout, the animations and the menu are made for a phone, so it won't look right there. Use it on your iPhone or Android phone.
 
+If you do open it on a computer, the letters on the buttons are also keys: Y, X, B and A on the main screen, B for Back and A for Close in the menu, the arrows and Enter in lists, and left and right for the L and R arrows.
+
 ## 🐣 How to install it (step by step, nothing to download)
 
 You don't need the App Store or Google Play. It installs straight from the website.
@@ -85,19 +87,21 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 ## 🎮 How to use it
 
 - New here? Menu → System → Tutorial explains everything step by step.
-- **Log an activity:** tap any activity in the list (search it, or filter by Charm, Courage or Academics). The Stats Up screen plays and your points go up. Tap OK to go back.
-- **Your own activities:** tap the NEW tab on the right edge of the screen. A drawer slides out where you write what happened, pick the stat and choose 1 to 3 points.
+- **Main screen:** your three stats fill the screen. The bar at the bottom has Activities, New, Hang Out and Menu.
+- **Today:** under your stats you see your next plan or shift, a quest that is ready to report, your quest in progress, and a reminder to keep your streak when nothing is logged yet. Tap a row to open it. You can turn this off in Menu → System → Config → Display Settings → Today List.
+- **Log an activity:** tap Activities and pick one (search it, or filter by Charm, Courage or Academics). The Stats Up screen plays and your points go up. Tap it when it ends to go back.
+- **Your own activities:** tap New. A drawer slides out where you write what happened, pick the stat and choose 1 to 3 points.
 - **Rank up:** enough points raises a stat to the next rank, up to rank 6, with the big rank-up animation.
 - **Daily streak:** every activity counts. Your first one each day adds +1 to your streak and the streak scene plays. Your streak is shown in the top-left of the stats screen. A grey flame means you haven't logged anything today yet.
 - **Quests:** Menu → Quests works like Elizabeth's requests. Tap Available to accept a quest and it shows In Progress. Only what you log after accepting counts. When it's done, tap Report for bonus points, and a harder quest of the same kind appears. Sort them by status with the Sort button.
 - **Time of day:** like the game, your day goes from Early Morning to Late Night. The date, time of day and moon show in the top-right of the stats screen, and the time change scene plays when it changes. Set your school days, class times, breaks and vacations in Menu → System → Config → Schedule Settings.
 - **Undo:** made a mistake? Tap Undo last on the main screen, or remove any entry in Menu → History.
-- **Menu (☰ top right):** on Android phones the menu uses a still background so it doesn't flicker. You can turn the moving one on in Menu → System → Config → Animation Settings → Menu Background Video.
+- **Menu:** it looks and moves like the game's pause menu. On Android phones the menu uses a still background so it doesn't flicker. You can turn the moving one on in Menu → System → Config → Animation Settings → Menu Background Video.
 - **Announcements:** news and updates about the app
 - **Profile:** your picture, banner, name, @username, description, ranks, and your Friends, Followers and Following
 - **Social Link:** your friends as Social Links, with their Arcana and rank, including friends who don't use the app
 - **Messages:** chat with your friends
-- **Quests:** this week's goals and your streak
+- **Quests:** your requests and your streak
 - **History:** everything you logged, day by day
 - **Calendar:** the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show on the calendar. The circles are the real moon, like in the game: yellow is a full moon, half-filled is a half moon, and an empty ring is a new moon. Tap the day to see its name. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
 - **System:** the Tutorial and Config (sound, volumes, text speed, sizes, dark mode, effects, your account and backups)
@@ -108,7 +112,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Set up your profile:** tap the circle to add a profile picture, tap the banner to add a banner, then pick a display name and an @username. If your name is taken, the app suggests free ones.
 - Pick your Arcana card in Menu → Profile. All 22 Arcana are there, plus The Universe (XXI).
 - Go to Menu → Social Link, search your friend's @username and tap Add. They accept it on their own phone, and the "I am thou" scene plays as your new Social Link begins.
-- Did something together? Tap the FRIEND tab on the left edge of the screen, pick the friend and tap Send. Your friend gets a pop-up on their phone and taps Confirm. Every hangout gives your Social Link +3 points, up to MAX at Rank 10. Working on a social stat is optional: pick an activity and you both get its points too, or leave it on "No, just hang out" to only grow your bond. Invites run out after 15 minutes.
+- Did something together? Tap Hang Out, pick everyone who was there and tap Send. Each friend gets a pop-up on their phone and taps Confirm. Every hangout gives your Social Link +3 points, up to MAX at Rank 10. Working on a social stat is optional: pick an activity and everyone gets its points too, or leave it on "No, just hang out" to only grow your bond. Invites run out after 15 minutes.
 - **Friends not on P3RL:** in Menu → Social Link, tap + New Social Link to add someone who doesn't use the app. Pick their name, picture and Arcana. Hangouts with them count right away, no confirming needed, and their Social Link ranks up just the same. Tap Edit on their Social Link to change or delete them.
 - **Reverse a Social Link:** open it and tap Reverse. The card turns upside down and the link keeps its rank, but it can't rank up until you tap Restore Social Link. Both have their own scene and sound. Reversing is always your choice: nothing reverses by itself.
 
