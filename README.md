@@ -99,7 +99,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Quests:** Menu → Quests works like Elizabeth's requests. Tap Available to accept a quest and it shows In Progress. Only what you log after accepting counts. When it's done, tap Report for bonus points, and a harder quest of the same kind appears. Sort them by status with the Sort button.
 - **Time of day:** like the game, your day goes from Early Morning to Late Night. The date, time of day and moon show in the top-right of the stats screen, and the time change scene plays when it changes. A new day starts with its own scene: at midnight, or the first time you open P3RL that day. It shows the date, the real moon and your days off in red. Set your school days, class times, breaks and vacations in Menu → System → Config → Schedule Settings.
 - **Undo:** made a mistake? Tap Undo last on the main screen, or remove any entry in Menu → History.
-- **Menu:** it looks and moves like the game's pause menu. On Android phones the menu uses a still background so it doesn't flicker. You can turn the moving one on in Menu → System → Config → Animation Settings → Menu Background Video.
+- **Menu:** it looks and moves like the game's pause menu. If the moving background flickers on your Android phone, turn it off in Menu → System → Config → Animation Settings → Menu Background Video.
 - **Announcements:** news and updates about the app
 - **Profile:** your picture, banner, name, @username, description, ranks, and your Friends, Followers and Following
 - **Social Link:** your friends as Social Links, with their Arcana and rank, including friends who don't use the app
@@ -160,6 +160,6 @@ Want to follow me? My username is @yanaibenda_. Search it in Menu → Social Lin
 
 ## ⚠️ Note
 
-**Fonts:** the text, label, calendar and quest fonts are adapted from Libertinus Sans, Saira, Geist and Josefin Sans (SIL Open Font License 1.1).
+**Fonts:** the text, label, calendar, quest and “I am thou” fonts are adapted from Libertinus Sans, Saira, Geist, Josefin Sans and Tinos (SIL Open Font License 1.1).
 
 This is a free, non-commercial fan project. It is not made by, sponsored by or connected to ATLUS or SEGA. Persona 3 Reload and its artwork, sounds and style belong to © ATLUS © SEGA.
