@@ -1946,6 +1946,7 @@ html.dk .own.sh{filter:grayscale(.85) brightness(.8)}
 .owp textarea{display:block;width:100%;margin-top:10px;border:2px solid #4a50c8;border-radius:0;background:#0a0a3c;color:#fff;font:500 13px/1.4 'P3L',sans-serif;padding:9px}.owp .lg{max-height:none;font:500 14px/1.6 'P3L',sans-serif;color:#dfe3ff}
 .rmo .own *{animation:none!important}@media(min-width:700px){.owp>section{margin-left:9vw}}
 @media(orientation:landscape) and (max-height:500px){.owh{top:5vh}}
+.pmn.mvw :is(.pbase,.pcau,.pbub,.pvert,.psp){display:none!important}
 </style>
 </head>
 <body>
@@ -3085,7 +3086,7 @@ const fmtT=t=>new Date(t).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit
 function dayLabel(t){const d=new Date(t),n=new Date(),y=new Date(Date.now()-864e5);if(d.toDateString()==n.toDateString())return 'Today';if(d.toDateString()==y.toDateString())return 'Yesterday';return d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})}
 const MD={a:['Announcements','Read the latest news'],p:['Profile','View and edit your profile'],l:['Social Link','Whose S. Link do you want to view?'],f:['Social Link','Whose S. Link do you want to view?'],h:['History','See everything you logged'],s:['Config','Which do you want to change?'],x:['Messages','Who do you want to talk to?'],q:['Quests','Take on quests'],y:['System','View settings and tutorials'],t:['Tutorial','Which tutorial do you want to view?'],c:['Calendar','Which plans do you want to view?']};let mSel=(S.dv.cpm!==0&&S.dv.msel&&'aplxqhcy'.includes(S.dv.msel))?S.dv.msel:'a';
 const RMO=()=>S.dv.rmo==1||matchMedia('(prefers-reduced-motion: reduce)').matches;
-function menu(t){RF.qin=null;RF.cym=null;RF.cds=null;calShut();RF.fromCal=0;RF.jd=null;RF.jdel=0;if(RF.chat&&t!='x')chClose();mTab=t||'m';if(mTab=='m'&&S.dv.cpm===0)mSel='a';RF.cfc=null;RF.cfr=null;RF.tp=null;if(mTab=='l'||mTab=='f')try{profRefresh(1)}catch(e){}try{RF.ole=null;RF.olE=null;RF.slv=null;RF.sldel=null}catch(e){}$('#mnb2').scrollTop=0;delArm=null;rstArm=0;RF.edit=0;RF.gwd=mTab=='m'?430:null;const m=$('#mns');m.classList.add('on');renderMenu();const an=RMO()?'fade':(mvOK||!mvBad)?'vid':menuAnim(),oc={splash:'op',slide:'op2',fade:'op3',vid:'op4'}[an];clearTimeout(m._cl);m.classList.remove('on','op','op2','op3','op4','pclose');void m.offsetWidth;m.classList.add('on');mvShow(mTab=='m');if(!RMO())shSet(mTab,mTab=='m'?.42:.1);if(oc&&mTab=='m')m.classList.add(oc);clearTimeout(m._op);m._op=setTimeout(()=>m.classList.remove('op','op2','op3','op4'),1000);document.body.classList.add('lock')}
+function menu(t){mvBad=false;mvVBad=0;$('#mns').classList.remove('nofall');RF.qin=null;RF.cym=null;RF.cds=null;calShut();RF.fromCal=0;RF.jd=null;RF.jdel=0;if(RF.chat&&t!='x')chClose();mTab=t||'m';if(mTab=='m'&&S.dv.cpm===0)mSel='a';RF.cfc=null;RF.cfr=null;RF.tp=null;if(mTab=='l'||mTab=='f')try{profRefresh(1)}catch(e){}try{RF.ole=null;RF.olE=null;RF.slv=null;RF.sldel=null}catch(e){}$('#mnb2').scrollTop=0;delArm=null;rstArm=0;RF.edit=0;RF.gwd=mTab=='m'?430:null;const m=$('#mns');m.classList.add('on');renderMenu();const an=RMO()?'fade':(mvOK||!mvBad)?'vid':menuAnim(),oc={splash:'op',slide:'op2',fade:'op3',vid:'op4'}[an];clearTimeout(m._cl);m.classList.remove('on','op','op2','op3','op4','pclose');void m.offsetWidth;m.classList.add('on');mvShow(mTab=='m');if(!RMO())shSet(mTab,mTab=='m'?.42:.1);if(oc&&mTab=='m')m.classList.add(oc);clearTimeout(m._op);m._op=setTimeout(()=>m.classList.remove('op','op2','op3','op4'),1000);document.body.classList.add('lock')}
 /* menu opening animation: the owner picks it; the pick is shared with everyone through config/app */
 var CFG={};const MANIMS=[['splash','P3R splash'],['slide','Slide'],['fade','Fade'],['none','None']];
 function menuAnim(){const v=S.dv.man||'splash';return MANIMS.some(x=>x[0]==v)?v:'splash'}
@@ -3105,7 +3106,7 @@ function mvGet(k){if(mvB[k])return Promise.resolve(mvB[k]);const el=document.get
  if(raw){try{const t=atob(raw),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);mvB[k]=new Blob([a],{type:k=='mvl'?'image/jpeg':'image/webp'});el.textContent=''}catch(e){mvBad=true}return Promise.resolve(mvB[k]||null)}
  return mvP[k]||(mvP[k]=(window.BOOTF&&BOOTF[MVF[k]]?BOOTF[MVF[k]].then(ab=>{if(!ab)throw 0;return new Blob([ab],{type:k=='mvl'?'image/jpeg':'image/webp'})}).catch(()=>fetch(MVF[k]).then(r=>{if(!r.ok)throw 0;return r.blob()})):fetch(MVF[k]).then(r=>{if(!r.ok)throw 0;return r.blob()})).then(b=>(mvB[k]=b)).catch(()=>{mvP[k]=null;return null}))}
 function mvInit(){mvGet('mvl');const L=$('#mns video.pvl');if(L&&vidOn()&&!RMO()&&!L.getAttribute('src')){mvVid(L);L.preload='auto';L.src=MVS();try{L.load()}catch(e){}}}
-function mvSet(im,k,cb){mvGet(k).then(b=>{if(!b){if(k=='mvd'){mvBad=true;$('#mns').classList.remove('hasvid')}return}const old=mvU[k];mvU[k]=URL.createObjectURL(b);im.onload=()=>{if(old)URL.revokeObjectURL(old);cb&&cb()};im.onerror=()=>{mvBad=true;$('#mns').classList.remove('hasvid')};im.src=mvU[k]})}
+function mvSet(im,k,cb){const no=()=>{if(k=='mvd'){mvBad=true;mvPic()}else $('#mns').classList.remove('hasvid','mvw')};mvGet(k).then(b=>{if(!b)return no();const old=mvU[k];mvU[k]=URL.createObjectURL(b);im.onload=()=>{if(old)URL.revokeObjectURL(old);cb&&cb()};im.onerror=no;im.src=mvU[k]})}
 /* menu background: ONE clip (img/menu.mp4) - the splash flows straight into the scene, then 6 s..26 s repeats forever (that stretch is seamless) */
 /* vibration: Android vibrates, iPhone (no vibrate API) gets the system haptic tick from a hidden switch */
 let hapL=null;function hapTick(){try{if(!hapL){hapL=document.createElement('label');hapL.setAttribute('aria-hidden','true');hapL.style.cssText='position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;hapL.appendChild(i);document.body.appendChild(hapL)}hapL.click()}catch(e){}}
@@ -3121,17 +3122,26 @@ function mvVid(L){if(L._mv)return;L._mv=1;L.loop=false;L.muted=true;let sk=0;
 function vidOn(){return ANDR?S.dv.avid!==0:S.dv.bgv!==0}
 function mvStillImg(){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(!I||!L)return;M.classList.remove('vidon');clearTimeout(mvT);
  try{L.pause()}catch(e){}L.classList.remove('rdy','still');L.removeAttribute('poster');if(L.getAttribute('src')){L.removeAttribute('src');try{L.load()}catch(e){}}
- const on=()=>{I.classList.add('rdy');M.classList.add('hasvid')};if(I.dataset.k=='mvl'&&I.getAttribute('src'))return on();I.dataset.k='mvl';mvSet(I,'mvl',on)}
+ mvPic()}
+/* the real menu picture (30 KB, already here since the start), for whenever no video is running */
+function mvPic(){const M=$('#mns'),I=M.querySelector('.pvi');if(I.dataset.k=='mvl'&&I.classList.contains('rdy'))return;I.dataset.k='mvl';mvSet(I,'mvl',()=>{I.classList.add('rdy');M.classList.add('hasvid')})}
+let mvW=0;
 function mvShow(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');if(!I||!L)return;
  if(ANDR&&!vidOn())return mvStillImg();
+ const vid=L.tagName=='VIDEO'&&!mvVBad&&vidOn()&&!RMO();if(vid&&!fromStart&&!L.paused){if(mvOK)M.classList.add('hasvid');return}   /* running, or still loading behind the picture */
+ clearTimeout(mvW);if(!vid)return mvShowOld(fromStart);
  if(I.dataset.k=='mvl'){I.dataset.k='';I.classList.remove('rdy')}
- if(L.tagName=='VIDEO'&&!mvVBad&&vidOn()&&!RMO()){mvVid(L);L.classList.remove('still');L.removeAttribute('poster');
-  if(L.getAttribute('src')!=MVS()){L.preload='auto';L.src=MVS()}
-  if(fromStart){try{L.currentTime=0}catch(e){}}else if(!L.paused){M.classList.toggle('hasvid',mvOK);return}
-  const ok=()=>{mvOK=true;L.classList.add('rdy');I.classList.remove('rdy');M.classList.add('hasvid','vidon')};
-  const p=L.play();if(p&&p.then)p.then(ok).catch(()=>{mvVBad=1;mvShowOld(fromStart)});else ok();return}
- mvShowOld(fromStart)}
-function mvShowOld(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');M.classList.remove('vidon');if(mvBad||!I||!L)return;
+ mvVid(L);L.classList.remove('still');L.removeAttribute('poster');if(L.getAttribute('src')!=MVS()||L.error){L.preload='auto';L.src=MVS()}
+ if(fromStart)try{L.currentTime=0}catch(e){}
+ /* every update makes phones download the video again. Not running after 0.4 s: the picture stands in, and the video joins later at that same scene */
+ let late=0;M.classList.add('mvw');const w=mvW=setTimeout(()=>{late=1;mvPic()},400);
+ const show=()=>{mvOK=true;L.classList.add('rdy');M.classList.add('hasvid','vidon');M.classList.remove('mvw');if(late)setTimeout(()=>{I.dataset.k='';I.classList.remove('rdy')},250);else I.classList.remove('rdy')};
+ const p=L.play();if(!p||!p.then)return show();
+ p.then(()=>{clearTimeout(w);if(!late)return show();L.addEventListener('seeked',show,{once:true});try{L.currentTime=MVA}catch(e){show()}})
+  /* AbortError: the menu was closed before it could start. That says nothing about the video, so it is simply tried again next time */
+  .catch(e=>{if(e&&e.name=='AbortError')return;clearTimeout(w);mvVBad=1;if(M.classList.contains('on'))mvShowOld(fromStart)})}
+function mvShowOld(fromStart){const M=$('#mns'),I=M.querySelector('.pvi'),L=M.querySelector('.pvl');M.classList.remove('vidon');if(!I||!L)return;if(mvBad)return mvPic();
+ if(I.dataset.k=='mvl'){I.dataset.k='';I.classList.remove('rdy')}
  if(!fromStart&&mvU.mvd){M.classList.toggle('hasvid',mvOK);return}
  clearTimeout(mvT);L.classList.remove('rdy');I.classList.remove('rdy');
  mvSet(I,'mvd',()=>{mvOK=true;I.classList.add('rdy');M.classList.add('hasvid');mvT=setTimeout(()=>mvLoop(L,()=>{L.classList.add('rdy');setTimeout(()=>I.classList.remove('rdy'),120)}),MV_INTRO-120)})}
@@ -3766,7 +3776,7 @@ const sysDrift=()=>{const t=performance.now();if(RF.yt0==null)RF.yt0=t;const d=v
  `<b class="sybn" data-nt aria-hidden="true" style="animation-delay:${d(3.5)}">8</b>`]};
 /* ===== see-through clips. iPhone can't play video with transparency, so each file holds the colours and the transparency side by side (Config: one above the other), and the graphics chip puts them together on a canvas */
 const AVC={};
-function avGet(k,src,loop){if(AVC[k])return AVC[k];const lr=k=='fall',c=document.createElement('canvas'),v=document.createElement('video'),o=AVC[k]={c,v,on:0};c.className='avc '+k;c.setAttribute('aria-hidden','true');v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disableRemotePlayback=true;v.loop=loop;v.preload='auto';v.src=src;
+function avGet(k,src,loop){if(AVC[k]){if(!AVC[k].v.error)return AVC[k];AVC[k].stop();AVC[k].c.remove();delete AVC[k]}const lr=k=='fall',c=document.createElement('canvas'),v=document.createElement('video'),o=AVC[k]={c,v,on:0};c.className='avc '+k;c.setAttribute('aria-hidden','true');v.muted=v.defaultMuted=v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('muted','');v.disableRemotePlayback=true;v.loop=loop;v.preload='auto';v.src=src;
  let g=null,lt=-1,hold=false;const init=()=>{g=c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false});if(!g)return;const sh=(t,x)=>{const s=g.createShader(t);g.shaderSource(s,x);g.compileShader(s);return s},p=g.createProgram();
   g.attachShader(p,sh(g.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));g.attachShader(p,sh(g.FRAGMENT_SHADER,'precision highp float;varying vec2 u;uniform sampler2D t;uniform float h;void main(){vec2 p='+(lr?'vec2(clamp(u.x*.5,h,.5-h),u.y),q=vec2(.5,0.)':'vec2(u.x,clamp(u.y*.5,h,.5-h)),q=vec2(0.,.5)')+';vec3 c=texture2D(t,p).rgb;float a=smoothstep(.04,.96,texture2D(t,p+q).r);gl_FragColor=vec4(c*a,a);}'));
   g.linkProgram(p);g.useProgram(p);g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const l=g.getAttribLocation(p,'p');g.enableVertexAttribArray(l);g.vertexAttribPointer(l,2,g.FLOAT,false,0,0);
@@ -3781,7 +3791,7 @@ function avGet(k,src,loop){if(AVC[k])return AVC[k];const lr=k=='fall',c=document
    In the clip he stays still; FPY is his way down (share of the screen's height, evenly spaced in time), so he can be half as big as in the game and still cross the whole screen */
 const FALL=12.200,FPY=[-0.5192,-0.4892,-0.4593,-0.4298,-0.4008,-0.3725,-0.3448,-0.3179,-0.2918,-0.2665,-0.242,-0.2184,-0.1957,-0.1739,-0.1531,-0.1331,-0.114,-0.0958,-0.0782,-0.0613,-0.045,-0.029,-0.0134,0.002,0.0172,0.0323,0.0472,0.062,0.0768,0.0914,0.106,0.1205,0.1349,0.1492,0.1635,0.1776,0.1917,0.2057,0.2197,0.2336,0.2474,0.2612,0.2749,0.2886,0.3024,0.3161,0.3298,0.3435,0.3571,0.3707,0.3842,0.3976,0.4108,0.4239,0.4368,0.4495,0.462,0.4744,0.4865,0.4985,0.5103,0.5218,0.5332,0.5445,0.5555,0.5664,0.5771,0.5877,0.5981,0.6084,0.6185,0.6284,0.6382,0.6479,0.6574,0.6667,0.6759,0.685,0.6939,0.7026,0.7113,0.7198,0.7282,0.7364,0.7446,0.7526,0.7604,0.7682,0.7758,0.7834,0.7909,0.7983,0.8056,0.8128,0.82,0.827,0.834,0.841,0.8479,0.8547,0.8615,0.8683,0.875,0.8817,0.8884,0.895,0.9016,0.9081,0.9146,0.921,0.9274,0.9336,0.9398,0.9459,0.9519,0.9579,0.9638,0.9697,0.9755,0.9812,0.987,0.9927,0.9985];let fallA=null;
 /* System and Config share the game's own System background: a clean still, with the clip of its moving water on top */
-function sysBg(on){const b=$('#psys'),v=b.firstElementChild;if(on&&!RMO()&&!(ANDR&&!vidOn())){if(!v.getAttribute('src'))v.src='img/sys.mp4';if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else if(!v.paused)v.pause()}
+function sysBg(on){const b=$('#psys'),v=b.firstElementChild;if(on&&!RMO()&&!(ANDR&&!vidOn())){if(!v.getAttribute('src')||v.error)v.src='img/sys.mp4';if(v.paused){const p=v.play();if(p&&p.catch)p.catch(()=>{})}}else if(!v.paused)v.pause()}
 function avSync(){clearTimeout(avSync.t);const M=$('#mns'),on=M.classList.contains('on')&&!document.hidden,F=AVC.fall,C=AVC.cfgv,B=$('#fallw');sysBg(on&&(mTab=='y'||mTab=='s'));
  /* loaded as soon as the menu is open, so he is already there when Config opens */
  if(on){const o=avGet('cfgv','img/cfg.mp4',true);if(!o.c.parentNode)$('#ppage .cbg').appendChild(o.c);if(mTab=='s'&&!RMO())o.play();else o.stop()}else if(C)C.stop();
@@ -4258,7 +4268,7 @@ async function cloudUse(ref){try{const snap=await ref.get();CREF=ref;const d=sna
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2026.12.23-1320';
+var APPVER='2026.12.23-1348';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
