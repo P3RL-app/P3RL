@@ -79,6 +79,10 @@ P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日�
 
 Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mode.
 
+## 🎀 Kotone Mode
+
+Turn the whole app pink, with Kotone instead of Makoto: Menu → System → Config → Display Settings → Kotone Mode. Your stats, friends and settings stay the same, and you can switch back any time. New accounts choose between Makoto and Kotone at the start. Her look comes from a fan-made mod, see the credits at the end of this page.
+
 ## 🔥 Streak Restores
 
 You get 3 Streak Restores every month. If you miss a day, P3RL offers to use one so your streak keeps going. Tap the streak counter on the stats screen to see how many are left.
@@ -144,7 +148,9 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole app |
+| `k.html` | The pink Kotone version of the app |
 | `img/` | The menu background video and pictures |
+| `img/k/` | The pictures and videos of the Kotone version (CC BY-NC-SA 4.0, see below) |
 | `snd/` | Sounds and music |
 | `P3RL.apk` | The Android app |
 | `ios/` | The source code of the iPhone app |
@@ -161,5 +167,7 @@ Want to follow me? My username is @yanaibenda_. Search it in Menu → Social Lin
 ## ⚠️ Note
 
 **Fonts:** the text, label, calendar, quest and “I am thou” fonts are adapted from Libertinus Sans, Saira, Geist, Josefin Sans and Tinos (SIL Open Font License 1.1).
+
+**Kotone Mode:** the pink look and Kotone herself come from the [FEMC Reloaded Project](https://github.com/MadMax1960/Femc-Reloaded-Project), a mod for Persona 3 Reload by A Mudkip (MadMax1960) and the FEMC Reloaded team. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). For P3RL, pictures were cut out of recordings of the mod, put together again and resized, and the colors were matched. The files in `img/k/` are shared under the same license. The FEMC Reloaded team did not make P3RL and does not endorse it.
 
 This is a free, non-commercial fan project. It is not made by, sponsored by or connected to ATLUS or SEGA. Persona 3 Reload and its artwork, sounds and style belong to © ATLUS © SEGA.
