@@ -20,6 +20,8 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private let home = URL(string: "https://p3rl-app.github.io/P3RL/")!
     private var webView: WKWebView!
     private var popups: [WKWebView] = []
+    private var wantedIcon: String?
+    private var iconTries = 0
     private let tick = UISelectionFeedbackGenerator()
     private let taps = [UIImpactFeedbackGenerator(style: .light), UIImpactFeedbackGenerator(style: .medium), UIImpactFeedbackGenerator(style: .heavy)]
 
@@ -44,6 +46,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     override func viewDidLoad() {
         super.viewDidLoad()
         webView.load(URLRequest(url: home))
+        NotificationCenter.default.addObserver(self, selector: #selector(applyIcon), name: UIApplication.didBecomeActiveNotification, object: nil)
     }
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
@@ -117,10 +120,21 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     // The Home Screen icon follows the app: 1 is the pink Kotone icon, anything else the blue one.
     private func changeIcon(_ message: WKScriptMessage) {
         guard let mode = (message.body as? NSNumber)?.intValue else { return }
-        let name = mode == 1 ? "AppIconKotone" : nil
+        wantedIcon = mode == 1 ? "AppIconKotone" : nil
+        iconTries = 5
+        applyIcon()
+    }
+
+    // iOS often refuses the first try ("Resource temporarily unavailable") and always while the app is not in front, so try again.
+    @objc private func applyIcon() {
+        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: #selector(applyIcon), object: nil)
         let app = UIApplication.shared
-        guard app.supportsAlternateIcons, app.applicationState == .active, app.alternateIconName != name else { return }
-        app.setAlternateIconName(name)
+        guard iconTries > 0, app.supportsAlternateIcons, app.applicationState == .active, app.alternateIconName != wantedIcon else { return }
+        iconTries -= 1
+        app.setAlternateIconName(wantedIcon) { [weak self] error in
+            guard error != nil else { return }
+            DispatchQueue.main.async { self?.perform(#selector(WebViewController.applyIcon), with: nil, afterDelay: 1.5) }
+        }
     }
 
     // Calendar and shift reminders: P3RL sends the next two weeks, iOS shows them even while the app is closed.

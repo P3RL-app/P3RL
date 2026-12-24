@@ -81,7 +81,7 @@ Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mo
 
 ## 🎀 Kotone Mode
 
-Turn the whole app pink, with Kotone instead of Makoto: Menu → System → Config → Display Settings → Kotone Mode. Your stats, friends and settings stay the same, and you can switch back any time. New accounts choose between Makoto and Kotone at the start. On iPhone the app icon turns pink too: by itself in the IPA (1.2 or newer), or when you add P3RL to your Home Screen while Kotone Mode is on. Her look comes from a fan-made mod, see the credits at the end of this page.
+Turn the whole app pink, with Kotone instead of Makoto: Menu → System → Config → Display Settings → Kotone Mode. Your stats, friends and settings stay the same, and you can switch back any time. New accounts choose between Makoto and Kotone at the start. On iPhone the app icon turns pink too: by itself in the IPA (1.3 or newer, so install it once more over the old one), or when you add P3RL to your Home Screen while Kotone Mode is on. Her look comes from a fan-made mod, see the credits at the end of this page.
 
 ## 🔥 Streak Restores
 
