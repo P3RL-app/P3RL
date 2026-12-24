@@ -69,6 +69,7 @@ Good to know:
 - **Reminders:** calendar and shift reminders arrive as iPhone notifications even while P3RL is closed. Allow notifications when your iPhone asks.
 - **Vibration:** buttons, menus and big moments vibrate. Turn it off in Menu → System → Config → Game System Settings → Vibration.
 - **Installed the IPA before 10 PM on December 22, 2026?** Install it once more to get reminders and vibration.
+- **Installed the IPA before 7 PM on December 24, 2026?** Install the newest one (1.4) over it. It is safer: only P3RL and its sign-in pages open inside the app, and sign-in windows show their address and a Close button.
 - **New logo:** the app icon only changes when you install the newest IPA over the old one. Don't delete the old app first, so your save stays on the phone.
 
 ## 🌐 Languages

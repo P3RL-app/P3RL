@@ -19,7 +19,8 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
 final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDelegate, WKScriptMessageHandler {
     private let home = URL(string: "https://p3rl-app.github.io/P3RL/")!
     private var webView: WKWebView!
-    private var popups: [WKWebView] = []
+    private let signInHosts: Set<String> = ["p3rl-f2bd4.firebaseapp.com", "accounts.google.com", "accounts.youtube.com"]
+    private var popups: [WKWebView: UILabel] = [:]
     private var wantedIcon: String?
     private var iconTries = 0
     private let tick = UISelectionFeedbackGenerator()
@@ -51,46 +52,85 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
     override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
 
-    // Links the player taps to other sites open in Safari; the app's own pages and sign-in pages stay here.
+    // Only P3RL and its sign-in pages open in here. Links the player taps to other sites open in Safari, anything else is stopped.
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
-        if action.navigationType == .linkActivated, webView === self.webView, let url = action.request.url,
-           let host = url.host, host != home.host, !isSignIn(host) {
-            UIApplication.shared.open(url)
-            decisionHandler(.cancel)
+        if action.targetFrame?.isMainFrame == false || isAllowed(action.request.url) {
+            decisionHandler(.allow)
             return
         }
-        decisionHandler(.allow)
+        if action.navigationType == .linkActivated, let url = action.request.url, ["http", "https"].contains(url.scheme) {
+            UIApplication.shared.open(url)
+        }
+        decisionHandler(.cancel)
     }
 
-    private func isSignIn(_ host: String) -> Bool {
-        host.hasSuffix("firebaseapp.com") || host.hasSuffix("google.com") || host.hasSuffix("googleapis.com")
+    private func isAllowed(_ url: URL?) -> Bool {
+        guard let url = url, url.absoluteString != "about:blank", url.scheme != "blob" else { return true }
+        guard url.scheme == "https", let host = url.host else { return false }
+        // Google passes through its country address while signing in, for example accounts.google.co.uk.
+        return host == home.host || signInHosts.contains(host)
+            || host.range(of: #"^accounts\.google\.((com|co)\.)?[a-z]{2}$"#, options: .regularExpression) != nil
     }
 
-    // Sign-in pop-ups (window.open) open on top of the app and close themselves when done.
+    // Sign-in pop-ups (window.open) open on top of the app, with the address of the page and a Close button, and close themselves when done.
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration, for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
-        let popup = WKWebView(frame: view.bounds, configuration: configuration)
-        popup.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        guard isAllowed(action.request.url) else { return nil }
+        let popup = WKWebView(frame: .zero, configuration: configuration)
         popup.navigationDelegate = self
         popup.uiDelegate = self
-        view.addSubview(popup)
-        popups.append(popup)
+        let panel = UIView(frame: view.bounds)
+        panel.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        panel.backgroundColor = self.webView.backgroundColor
+        let address = UILabel()
+        address.textColor = .white
+        address.font = .preferredFont(forTextStyle: .subheadline)
+        address.textAlignment = .right
+        address.lineBreakMode = .byTruncatingHead   // the end of an address says whose site it is
+        let close = UIButton(type: .system, primaryAction: UIAction(title: "Close") { [weak self, weak popup] _ in
+            if let popup = popup { self?.webViewDidClose(popup) }
+        })
+        close.tintColor = .white
+        close.setContentHuggingPriority(.required, for: .horizontal)
+        close.setContentCompressionResistancePriority(.required, for: .horizontal)
+        for part in [address, close, popup] as [UIView] {
+            part.translatesAutoresizingMaskIntoConstraints = false
+            panel.addSubview(part)
+        }
+        let safe = panel.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([
+            close.topAnchor.constraint(equalTo: safe.topAnchor),
+            close.leadingAnchor.constraint(equalTo: safe.leadingAnchor, constant: 16),
+            close.heightAnchor.constraint(equalToConstant: 44),
+            address.centerYAnchor.constraint(equalTo: close.centerYAnchor),
+            address.leadingAnchor.constraint(equalTo: close.trailingAnchor, constant: 12),
+            address.trailingAnchor.constraint(equalTo: safe.trailingAnchor, constant: -16),
+            popup.topAnchor.constraint(equalTo: close.bottomAnchor),
+            popup.leadingAnchor.constraint(equalTo: panel.leadingAnchor),
+            popup.trailingAnchor.constraint(equalTo: panel.trailingAnchor),
+            popup.bottomAnchor.constraint(equalTo: panel.bottomAnchor)
+        ])
+        view.addSubview(panel)
+        popups[popup] = address
         return popup
     }
 
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) {
+        popups[webView]?.text = webView.url?.host
+    }
+
     func webViewDidClose(_ webView: WKWebView) {
-        guard webView !== self.webView else { return }
-        webView.removeFromSuperview()
-        popups.removeAll { $0 === webView }
+        guard popups.removeValue(forKey: webView) != nil else { return }
+        webView.superview?.removeFromSuperview()
     }
 
     func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
-        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        let a = UIAlertController(title: frame.securityOrigin.host, message: message, preferredStyle: .alert)
         a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler() })
         present(a, animated: true)
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
-        let a = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+        let a = UIAlertController(title: frame.securityOrigin.host, message: message, preferredStyle: .alert)
         a.addAction(UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) })
         a.addAction(UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) })
         present(a, animated: true)
