@@ -30,6 +30,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.websiteDataStore = .default()
         config.userContentController.add(self, name: "p3rem")
         config.userContentController.add(self, name: "p3hap")
+        config.userContentController.add(self, name: "p3icon")
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -94,7 +95,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
 
     func userContentController(_ controller: WKUserContentController, didReceive message: WKScriptMessage) {
         guard message.frameInfo.isMainFrame, message.frameInfo.securityOrigin.host == home.host else { return }
-        if message.name == "p3hap" { vibrate(message) } else { remind(message) }
+        switch message.name {
+        case "p3hap": vibrate(message)
+        case "p3icon": changeIcon(message)
+        default: remind(message)
+        }
     }
 
     // Vibration: 0 is a tiny tick, 1 a light tap, 2 a medium one, 3 a heavy one.
@@ -107,6 +112,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
             taps[level - 1].impactOccurred()
             taps[level - 1].prepare()
         }
+    }
+
+    // The Home Screen icon follows the app: 1 is the pink Kotone icon, anything else the blue one.
+    private func changeIcon(_ message: WKScriptMessage) {
+        guard let mode = (message.body as? NSNumber)?.intValue else { return }
+        let name = mode == 1 ? "AppIconKotone" : nil
+        let app = UIApplication.shared
+        guard app.supportsAlternateIcons, app.applicationState == .active, app.alternateIconName != name else { return }
+        app.setAlternateIconName(name)
     }
 
     // Calendar and shift reminders: P3RL sends the next two weeks, iOS shows them even while the app is closed.
