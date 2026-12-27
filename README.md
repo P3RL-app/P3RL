@@ -74,15 +74,19 @@ Good to know:
 
 ## 🌐 Languages
 
-P3RL comes in English, Español, Português, Français, Deutsch, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
+P3RL comes in English, Español, Português, Français, Deutsch, Русский, Filipino, 日本語 and 한국어. It picks your phone's language by itself. To change it, open Menu → System → Config → Game System Settings → Language.
 
 ## 🌙 Dark mode
 
 Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mode.
 
-## 🎀 Kotone Mode
+## 🎭 S.E.E.S. themes
 
-Turn the whole app pink, with Kotone instead of Makoto: Menu → System → Config → Display Settings → Kotone Mode. Your stats, friends and settings stay the same, and you can switch back any time. New accounts choose between Makoto and Kotone at the start. On iPhone the app icon turns pink too: by itself in the IPA (1.3 or newer, so install it once more over the old one), or when you add P3RL to your Home Screen while Kotone Mode is on. Her look comes from a fan-made mod, see the credits at the end of this page.
+Nine themes change the whole app: Makoto, Kotone, Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken and Aigis. Each has its own colors, opening, menu, System page, Config and Social Link art. Pick yours in Menu → System → Config → Display Settings. Your stats, friends and settings stay the same, and you can switch any time. New accounts choose one at the start.
+
+Your Home Screen icon matches the theme you had on when you added P3RL. In the IPA, the icon only changes for Kotone (1.3 or newer).
+
+Kotone's look comes from a fan-made mod, see the credits at the end of this page.
 
 ## 🔥 Streak Restores
 
@@ -150,8 +154,11 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 | --- | --- |
 | `index.html` | The whole app |
 | `k.html` | The pink Kotone version of the app |
+| `a.html` `m.html` `y.html` `j.html` `f.html` `n.html` `g.html` | The Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken and Aigis versions |
 | `img/` | The menu background video and pictures |
 | `img/k/` | The pictures and videos of the Kotone version (CC BY-NC-SA 4.0, see below) |
+| `img/a/` `img/m/` `img/y/` `img/j/` `img/f/` `img/n/` `img/g/` | The pictures and videos of those versions |
+| `img/lang/` `img/fnt/` | The translations, and the letters for Russian |
 | `snd/` | Sounds and music |
 | `P3RL.apk` | The Android app |
 | `ios/` | The source code of the iPhone app |
@@ -169,6 +176,6 @@ Want to follow me? My username is @yanaibenda_. Search it in Menu → Social Lin
 
 **Fonts:** the text, label, calendar, quest and “I am thou” fonts are adapted from Libertinus Sans, Saira, Geist, Josefin Sans and Tinos (SIL Open Font License 1.1).
 
-**Kotone Mode:** the pink look and Kotone herself come from the [FEMC Reloaded Project](https://github.com/MadMax1960/Femc-Reloaded-Project), a mod for Persona 3 Reload by A Mudkip (MadMax1960) and the FEMC Reloaded team. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). For P3RL, pictures were cut out of recordings of the mod, put together again and resized, and the colors were matched. The files in `img/k/` are shared under the same license. The FEMC Reloaded team did not make P3RL and does not endorse it.
+**Kotone theme:** the pink look and Kotone herself come from the [FEMC Reloaded Project](https://github.com/MadMax1960/Femc-Reloaded-Project), a mod for Persona 3 Reload by A Mudkip (MadMax1960) and the FEMC Reloaded team. It is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). For P3RL, pictures were cut out of recordings of the mod, put together again and resized, and the colors were matched. The files in `img/k/` are shared under the same license. The FEMC Reloaded team did not make P3RL and does not endorse it.
 
 This is a free, non-commercial fan project. It is not made by, sponsored by or connected to ATLUS or SEGA. Persona 3 Reload and its artwork, sounds and style belong to © ATLUS © SEGA.
