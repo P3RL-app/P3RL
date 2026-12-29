@@ -90,6 +90,19 @@ P3RL comes in English, Español, Português, Français, Deutsch, Русский,
 
 Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mode.
 
+## 🎚️ Difficulty
+
+Menu → System → Config → Game System Settings → Difficulty sets how many points your stats need. The times are for about 6 points a day.
+
+| Difficulty | Academics | Charm | Courage | Time to max everything |
+| --- | --- | --- | --- | --- |
+| Easy | 115 | 50 | 40 | about 1 month |
+| Recommended (the game's own numbers) | 230 | 100 | 80 | about 2 months |
+| Medium | 1150 | 500 | 400 | about 1 year |
+| Hard | 4830 | 2100 | 1680 | about 4 years |
+
+You can switch any time. Your points always stay, only your levels change. Friends see your difficulty on your profile.
+
 ## 🎭 S.E.E.S. themes
 
 Eleven themes change the whole app: Makoto, Kotone, Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken, Aigis, Shinjiro and Koromaru. Each has its own colors, opening, menu, System page, Config and Social Link art. Pick yours in Menu → System → Config → Display Settings. Your stats, friends and settings stay the same, and you can switch any time. New accounts choose one at the start.
