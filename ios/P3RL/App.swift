@@ -167,7 +167,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     // The Home Screen icon follows the theme: 0 is Makoto's, the app's own icon.
-    private let icons = [nil, "AppIconKotone", "AppIconAkihiko", "AppIconMitsuru", "AppIconYukari", "AppIconJunpei", "AppIconFuuka", "AppIconKen", "AppIconAigis"]
+    private let icons = [nil, "AppIconKotone", "AppIconAkihiko", "AppIconMitsuru", "AppIconYukari", "AppIconJunpei", "AppIconFuuka", "AppIconKen", "AppIconAigis", "AppIconShinjiro", "AppIconKoromaru"]
     private func changeIcon(_ message: WKScriptMessage) {
         guard let mode = (message.body as? NSNumber)?.intValue, icons.indices.contains(mode) else { return }
         wantedIcon = icons[mode]

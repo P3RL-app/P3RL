@@ -184,10 +184,10 @@ public class MainActivity extends Activity {
 
     /** The Home Screen icon follows the theme. It changes when you leave the app, because some launchers close an app whose icon changes. */
     private void changeIcon() {
-        if (icon < 0 || icon > 8) return;
+        if (icon < 0 || icon > 10) return;
         PackageManager pm = getPackageManager();
         for (int step = 0; step < 2; step++) {   // first the new one on, then the others off: there is always one
-            for (int i = 0; i < 9; i++) {
+            for (int i = 0; i < 11; i++) {
                 if ((i == icon) != (step == 0)) continue;
                 int want = i == icon ? PackageManager.COMPONENT_ENABLED_STATE_ENABLED : PackageManager.COMPONENT_ENABLED_STATE_DISABLED;
                 ComponentName name = new ComponentName(this, "app.p3rl.android.Icon" + i);

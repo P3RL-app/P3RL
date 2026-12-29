@@ -92,9 +92,9 @@ Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mo
 
 ## 🎭 S.E.E.S. themes
 
-Nine themes change the whole app: Makoto, Kotone, Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken and Aigis. Each has its own colors, opening, menu, System page, Config and Social Link art. Pick yours in Menu → System → Config → Display Settings. Your stats, friends and settings stay the same, and you can switch any time. New accounts choose one at the start.
+Eleven themes change the whole app: Makoto, Kotone, Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken, Aigis, Shinjiro and Koromaru. Each has its own colors, opening, menu, System page, Config and Social Link art. Pick yours in Menu → System → Config → Display Settings. Your stats, friends and settings stay the same, and you can switch any time. New accounts choose one at the start.
 
-In the IPA (1.5 or newer) and the APK (2.0 or newer), the app icon follows your theme. Added from the website, the icon matches the theme you had on when you added P3RL.
+In the IPA (1.5 or newer) and the APK (2.0 or newer), the app icon follows your theme. For the icons of Shinjiro and Koromaru you need IPA 1.6 or APK 2.1: install it over the old one, don't delete the old app first. Added from the website, the icon matches the theme you had on when you added P3RL.
 
 Kotone's look comes from a fan-made mod, see the credits at the end of this page.
 
@@ -165,10 +165,10 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 | --- | --- |
 | `index.html` | The whole app |
 | `k.html` | The pink Kotone version of the app |
-| `a.html` `m.html` `y.html` `j.html` `f.html` `n.html` `g.html` | The Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken and Aigis versions |
+| `a.html` `m.html` `y.html` `j.html` `f.html` `n.html` `g.html` `s.html` `o.html` | The Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken, Aigis, Shinjiro and Koromaru versions |
 | `img/` | The menu background video and pictures |
 | `img/k/` | The pictures and videos of the Kotone version (CC BY-NC-SA 4.0, see below) |
-| `img/a/` `img/m/` `img/y/` `img/j/` `img/f/` `img/n/` `img/g/` | The pictures and videos of those versions |
+| `img/a/` `img/m/` `img/y/` `img/j/` `img/f/` `img/n/` `img/g/` `img/s/` `img/o/` | The pictures and videos of those versions |
 | `img/lang/` `img/fnt/` | The translations, and the letters for Russian |
 | `snd/` | Sounds and music |
 | `P3RL.apk` | The Android app |
