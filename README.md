@@ -125,6 +125,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Quests:** your requests and your streak
 - **History:** everything you logged, day by day
 - **Calendar:** the game's calendar, where you can write your own plans on any day or repeat them every week, plus your Part-Time Jobs (pay, currency, day or night, work days, photo and color). Your work days show a small white sun (day shift) or moon (night shift). The circles are the real moon, like in the game: yellow is a full moon, half-filled is a half moon, and an empty ring is a new moon. Tap the day to see its name. Reminders are optional: give a plan a time and pick a reminder (from at start time to 1 day before), and give a job a shift start time with its own reminder, which only goes off on your work days. You get a banner while P3RL is open, or a phone notification while it's in the background. Turn them all off in Config → Sound Settings → Reminder Alerts.
+- **To-do List:** a plan on the Calendar can also be homework, an exam or a to-do, with a box to tick when it's done. The day shows a yellow ring while something is open and a green tick when all of it is done. The list under the day shows everything that is still open, late things first.
 - **System:** the Tutorial and Config (sound, volumes, text speed, sizes, dark mode, effects, your account and backups)
 
 ## 👥 Friends, Social Links and hangouts
