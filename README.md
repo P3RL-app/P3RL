@@ -79,6 +79,7 @@ The IPA (1.5 or newer) and the APK (2.0 or newer) have four widgets: Social Stat
 
 - **iPhone:** open P3RL once, then hold an empty spot on the Home Screen → Edit → Add Widget → P3RL. For the Lock Screen, hold it → Customize → Lock Screen → Add Widgets (iOS 16 or newer).
 - **Android:** open P3RL once, then hold an empty spot on the home screen → Widgets → P3RL. Some phones also allow them on the lock screen.
+- **iPhone widget only says "Open P3RL"?** Install IPA 1.5.1 or newer over the old one, open P3RL and keep it open for 2 minutes. In Sideloadly, don't remove the app extensions, the widgets are one of them.
 - A widget changes when you open P3RL. The date also changes by itself for two weeks, and today's plans for one week.
 
 ## 🌐 Languages

@@ -37,6 +37,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.userContentController.add(self, name: "p3hap")
         config.userContentController.add(self, name: "p3icon")
         config.userContentController.add(self, name: "p3wid")
+        let missing = WidgetStore.missing()
+        if !missing.isEmpty { // the page remembers what it has sent and would not send it again
+            let source = "try { const q = JSON.parse(localStorage.p3wid || '{}'); for (const k of '\(missing.joined(separator: " "))'.split(' ')) delete q[k]; localStorage.p3wid = JSON.stringify(q) } catch (e) {}"
+            config.userContentController.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -183,10 +188,27 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     }
 
     // Widgets: P3RL draws their pictures and sends them one by one, each with the time from which it counts.
+    #if P3TEST
+    private let testLabel = UILabel()
+    private func showTest(_ text: String) {
+        testLabel.text = text
+        testLabel.numberOfLines = 0
+        testLabel.font = .systemFont(ofSize: 11)
+        testLabel.textColor = .white
+        testLabel.backgroundColor = .black
+        testLabel.frame = CGRect(x: 8, y: 120, width: view.bounds.width - 16, height: 110)
+        view.addSubview(testLabel)
+    }
+    #endif
+
     private func saveWidget(_ message: WKScriptMessage) {
         guard let body = message.body as? [String: Any] else { return }
         widgetQueue.async {
             guard let kind = WidgetStore.save(body) else { return }
+            #if P3TEST
+            let about = WidgetStore.about
+            DispatchQueue.main.async { self.showTest(about) }
+            #endif
             WidgetCenter.shared.reloadTimelines(ofKind: kind)
         }
     }

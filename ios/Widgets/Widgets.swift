@@ -97,12 +97,16 @@ struct PictureView: View {
 
     private var picture: UIImage? {
         if entry.sample { return UIImage(named: entry.file) }
-        guard !entry.file.isEmpty, let folder = WidgetStore.folder else { return nil }
-        return UIImage(contentsOfFile: folder.appendingPathComponent(entry.file).path)
+        guard !entry.file.isEmpty else { return nil }
+        return WidgetStore.read(entry.file).flatMap(UIImage.init(data:))
     }
 
     var body: some View {
-        content.background17(onLockScreen ? .clear : Color(red: 0.035, green: 0.075, blue: 0.18))
+        content
+            #if P3TEST
+            .overlay(Text(WidgetStore.about).font(.system(size: 8)).foregroundColor(.white).background(Color.black).padding(6), alignment: .bottom)
+            #endif
+            .background17(onLockScreen ? .clear : Color(red: 0.035, green: 0.075, blue: 0.18))
     }
 
     @ViewBuilder private var content: some View {
