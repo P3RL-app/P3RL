@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; script-src-elem 'self' 'sha256-kK0IpTlk86/Bo3QZtya/9CZnnCmp6W5YSWRHI6ATjqc=' 'sha256-D1Tex+VWZ2xW4yvMMJb8EVw+AMfPKAxA7axHLZe+viE=' 'sha256-R+XbKZPT8OoIRPOVhzjPLCC8glj89OpzRnq0zCUX0es=' 'sha256-NQV/S+CwXFB9WQy37Zgs2o2n4HX436u2aYRPg3mInfk=' https://cdn.jsdelivr.net/npm/firebase@10.12.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/ https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://p3rl-f2bd4.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; script-src-elem 'self' 'sha256-kK0IpTlk86/Bo3QZtya/9CZnnCmp6W5YSWRHI6ATjqc=' 'sha256-D1Tex+VWZ2xW4yvMMJb8EVw+AMfPKAxA7axHLZe+viE=' 'sha256-R+XbKZPT8OoIRPOVhzjPLCC8glj89OpzRnq0zCUX0es=' 'sha256-6nDe+rmtcXRB9lA1SLjg7VDV4WDiU2V9N1XeXtiG4XE=' https://cdn.jsdelivr.net/npm/firebase@10.12.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/ https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://p3rl-f2bd4.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -2069,7 +2069,7 @@ html.dk .avc.fall{filter:none}
 .cfg .cfv{color:rgba(255,255,255,.75)}
 
 .mka{top:-4.2%}
-.mkf :is(.mks,.mkl,.mkb){width:160.38%}.mkf .mka{animation:none;top:0}
+.mkf :is(.mks,.mkl,.mkb){left:0;top:0;width:160.38%;height:100%}.mkf .mka{animation:none;top:0}
 .mkf .mkc{left:72.36%;top:30.76%;width:15.09%;transform-origin:50% 0;translate:-166.9% -60.9%;scale:1.36;rotate:9deg;transition-duration:.55s,.55s,.55s;transition-timing-function:cubic-bezier(.3,.1,.2,1)}.mkf:not(.op) .mkc{translate:none;scale:none;rotate:3.0deg}.mkf:not(.op) .mkc .slcw{transform-origin:50% 0}
 .mkf.op .mkc{animation:mkfl 2.6s .7s ease-in-out infinite alternate}@keyframes mkfl{to{transform:translateY(-3.5%)}}.rmo .mkf .mkc{animation:none!important}@media(max-width:699px),(orientation:portrait){.mkf:not(.op){right:calc(var(--mw)*-.012)}}
 </style>
@@ -3315,7 +3315,7 @@ const MV_INTRO=1800;
 /* menu pictures: kept as separate files (img/), downloaded once in the background, then reused */
 /* ===== videos and big pictures stay on the phone between releases. GitHub marks every file as new with each release, so phones had to load all 11 MB again and the animations were missing until then.
    KEEP = the fingerprint of every file, written in by build.py: a file is only loaded again when its own fingerprint changes. KU = what is here, ready since the start */
-const KEEP={"img/o/menu_hq.mp4":"005aa08e65b8","img/o/menu.mp4":"53907ff430fe","img/o/cfg.mp4":"91b9c3c60240","img/o/sys.mp4":"2b6ee14a6c41","img/o/fall4.mp4":"7148c9410eb4","img/o/arc5.webp":"52149504f3a5","img/o/mkb.webp":"0abf23f29495","img/o/mkh.webp":"83b01bd58615","img/o/mkm.webp":"83b01bd58615"},KU={},KFU=u=>KU[u]||u,
+const KEEP={"img/o/menu_hq.mp4":"005aa08e65b8","img/o/menu.mp4":"53907ff430fe","img/o/cfg.mp4":"91b9c3c60240","img/o/sys.mp4":"2b6ee14a6c41","img/o/fall4.mp4":"7148c9410eb4","img/o/arc5.webp":"52149504f3a5","img/o/mkb.webp":"c04ba8a6362f","img/o/mkh.webp":"83b01bd58615","img/o/mkm.webp":"83b01bd58615"},KU={},KFU=u=>KU[u]||u,
  medTx=(m,f)=>new Promise((ok,no)=>{const r=indexedDB.open('p3rl-med',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('m',m),q=f(t.objectStore('m'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}}),
  medDel=u=>medTx('readwrite',s=>s.delete(u)).catch(()=>{}),
  medReady=Promise.race([new Promise(r=>setTimeout(r,900)),medTx('readonly',s=>s.getAll()).then(L=>L.forEach(r=>{if(r.id=='prof'){if(r.u)PRC=r}else if(KEEP[r.id]==r.h&&r.blob&&r.blob.size)KU[r.id]=URL.createObjectURL(r.blob);else if(!KEEP[r.id]&&(r.id.match(/img\/([a-z])\//)||[,''])[1]==' kamyjfngso'[KT].trim())medDel(r.id)}))]).catch(()=>{}).then(()=>arcSet());
@@ -4643,7 +4643,7 @@ async function cloudUse(ref){try{const snap=await ref.get();CREF=ref;const d=sna
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2026.12.29-1918';
+var APPVER='2026.12.29-2041';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
