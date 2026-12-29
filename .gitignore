@@ -7,8 +7,6 @@
 notes/
 *.notes.md
 NOTES*.md
-.claude/
-CLAUDE.md
 .env
 .DS_Store
 ios/P3RL.xcodeproj/
