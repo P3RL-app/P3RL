@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="night">#09132E</color>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:statusBarColor">#000000</item>
+        <item name="android:navigationBarColor">#000000</item>
+    </style>
+    <string name="open">Open P3RL</string>
+    <string name="about_stats">Your Charm, Courage and Academics</string>
+    <string name="about_date">Today, the days around it and the moon</string>
+    <string name="about_streak">How many days in a row you have logged something</string>
+    <string name="about_plans">Your plans, shifts and quests for today</string>
+</resources>

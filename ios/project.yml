@@ -3,20 +3,24 @@ options:
   bundleIdPrefix: app.p3rl
   deploymentTarget:
     iOS: "15.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.5"
+    CURRENT_PROJECT_VERSION: "6"
 targets:
   P3RL:
     type: application
     platform: iOS
-    sources: [P3RL]
+    sources: [P3RL, Shared]
     scheme: {}
+    dependencies:
+      - target: P3RLWidgets
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.p3rl.ios
-        MARKETING_VERSION: "1.4"
-        CURRENT_PROJECT_VERSION: "5"
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconKotone
+        ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: AppIconKotone AppIconAkihiko AppIconMitsuru AppIconYukari AppIconJunpei AppIconFuuka AppIconKen AppIconAigis
         SWIFT_VERSION: "5.0"
         CODE_SIGNING_ALLOWED: NO
     info:
@@ -35,3 +39,21 @@ targets:
         NSCameraUsageDescription: P3RL uses the camera so you can take a profile picture.
         NSPhotoLibraryUsageDescription: P3RL uses your photos so you can pick a profile picture or banner.
         ITSAppUsesNonExemptEncryption: false
+  P3RLWidgets:
+    type: app-extension
+    platform: iOS
+    sources: [Widgets, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.p3rl.ios.widgets
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+    info:
+      path: Widgets/Info.plist
+      properties:
+        CFBundleDisplayName: P3RL
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

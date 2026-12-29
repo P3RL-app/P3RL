@@ -11,13 +11,13 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel   # the Apple-chip Macs often have a long queue
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
       - name: Make the Xcode project
         run: |
-          brew install xcodegen
+          curl -sfL https://github.com/yonaskolb/XcodeGen/releases/download/2.43.0/xcodegen.zip -o /tmp/x.zip && unzip -q /tmp/x.zip -d /tmp && export PATH=/tmp/xcodegen/bin:$PATH
           cd ios && xcodegen generate
 
       - name: Build (unsigned)
@@ -28,9 +28,7 @@ jobs:
 
       - name: Pack P3RL.ipa
         run: |
-          mkdir Payload
-          cp -R build/Build/Products/Release-iphoneos/P3RL.app Payload/
-          zip -qry P3RL.ipa Payload
+          bash ios/pack.sh build/Build/Products/Release-iphoneos/P3RL.app
 
       - uses: actions/upload-artifact@v4
         with:

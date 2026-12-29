@@ -11,7 +11,7 @@ Open it here: https://p3rl-app.github.io/P3RL/
 | **Apple iPhone** (IPA: iOS 15 or newer) | Safari → Share → Add to Home Screen | [Download P3RL.ipa](https://github.com/P3RL-app/P3RL/releases/download/ios/P3RL.ipa) |
 | **Android** | Chrome → ⋮ → Add to Home screen | [Download P3RL.apk](https://github.com/P3RL-app/P3RL/raw/main/P3RL.apk) |
 
-The IPA is on the [Releases page](https://github.com/P3RL-app/P3RL/releases/tag/ios), not in the file list above. Its source code is in the [`ios`](ios) folder.
+The IPA is on the [Releases page](https://github.com/P3RL-app/P3RL/releases/tag/ios), not in the file list above. The source code of both apps is here too: [`ios`](ios) and [`android`](android).
 
 ## 📱 This app is made for phones only
 
@@ -50,6 +50,7 @@ You don't need the App Store or Google Play. It installs straight from the websi
 - Tap Install, then Open.
 - The APK opens the same website inside an app window, so it always shows the newest version. Your phone may warn that the app is from an unknown developer. That's normal for apps from outside Google Play.
 - **Tip:** in the APK, sign in with email and password. Google sign-in may not open inside it.
+- **Have the old APK?** The new one (2.0) installs next to it as a separate app. Open the new one and sign in, check that your progress is there, then delete the old one. If you don't use an account, tap Copy backup in the old app and paste it into the new one (Menu → System → Config → Account & Data) before you delete it.
 
 ### iPhone IPA (optional)
 
@@ -70,7 +71,15 @@ Good to know:
 - **Vibration:** buttons, menus and big moments vibrate. Turn it off in Menu → System → Config → Game System Settings → Vibration.
 - **Installed the IPA before 10 PM on December 22, 2026?** Install it once more to get reminders and vibration.
 - **Installed the IPA before 7 PM on December 24, 2026?** Install the newest one (1.4) over it. It is safer: only P3RL and its sign-in pages open inside the app, and sign-in windows show their address and a Close button.
-- **New logo:** the app icon only changes when you install the newest IPA over the old one. Don't delete the old app first, so your save stays on the phone.
+- **App icon and widgets:** they come with IPA 1.5. Install it once over the old one. Don't delete the old app first, so your save stays on the phone.
+
+## 🧩 Widgets
+
+The IPA (1.5 or newer) and the APK (2.0 or newer) have four widgets: Social Stats, Date and Moon, Day Streak and Today's Plans. They come in small, medium and large and follow your theme.
+
+- **iPhone:** open P3RL once, then hold an empty spot on the Home Screen → Edit → Add Widget → P3RL. For the Lock Screen, hold it → Customize → Lock Screen → Add Widgets (iOS 16 or newer).
+- **Android:** open P3RL once, then hold an empty spot on the home screen → Widgets → P3RL. Some phones also allow them on the lock screen.
+- A widget changes when you open P3RL. The date also changes by itself for two weeks, and today's plans for one week.
 
 ## 🌐 Languages
 
@@ -84,7 +93,7 @@ Prefer grey? Turn on Menu → System → Config → Display Settings → Dark Mo
 
 Nine themes change the whole app: Makoto, Kotone, Akihiko, Mitsuru, Yukari, Junpei, Fuuka, Ken and Aigis. Each has its own colors, opening, menu, System page, Config and Social Link art. Pick yours in Menu → System → Config → Display Settings. Your stats, friends and settings stay the same, and you can switch any time. New accounts choose one at the start.
 
-Your Home Screen icon matches the theme you had on when you added P3RL. In the IPA, the icon only changes for Kotone (1.3 or newer).
+In the IPA (1.5 or newer) and the APK (2.0 or newer), the app icon follows your theme. Added from the website, the icon matches the theme you had on when you added P3RL.
 
 Kotone's look comes from a fan-made mod, see the credits at the end of this page.
 
@@ -162,6 +171,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 | `snd/` | Sounds and music |
 | `P3RL.apk` | The Android app |
 | `ios/` | The source code of the iPhone app |
+| `android/` | The source code of the Android app |
 | `.github/workflows/ios.yml` | Builds P3RL.ipa and puts it on the Releases page |
 | `apple-touch-icon.png` | The home screen icon |
 | `README.md` | This page |

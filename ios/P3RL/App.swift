@@ -1,6 +1,7 @@
 import UIKit
 import UserNotifications
 import WebKit
+import WidgetKit
 
 // P3RL for iPhone: a full-screen web view of the P3RL web app, so it always runs the newest version.
 @main
@@ -23,6 +24,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
     private var popups: [WKWebView: UILabel] = [:]
     private var wantedIcon: String?
     private var iconTries = 0
+    private let widgetQueue = DispatchQueue(label: "app.p3rl.widgets")
     private let tick = UISelectionFeedbackGenerator()
     private let taps = [UIImpactFeedbackGenerator(style: .light), UIImpactFeedbackGenerator(style: .medium), UIImpactFeedbackGenerator(style: .heavy)]
 
@@ -34,6 +36,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         config.userContentController.add(self, name: "p3rem")
         config.userContentController.add(self, name: "p3hap")
         config.userContentController.add(self, name: "p3icon")
+        config.userContentController.add(self, name: "p3wid")
         webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
@@ -141,6 +144,7 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         switch message.name {
         case "p3hap": vibrate(message)
         case "p3icon": changeIcon(message)
+        case "p3wid": saveWidget(message)
         default: remind(message)
         }
     }
@@ -157,10 +161,11 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         }
     }
 
-    // The Home Screen icon follows the app: 1 is the pink Kotone icon, anything else the blue one.
+    // The Home Screen icon follows the theme: 0 is Makoto's, the app's own icon.
+    private let icons = [nil, "AppIconKotone", "AppIconAkihiko", "AppIconMitsuru", "AppIconYukari", "AppIconJunpei", "AppIconFuuka", "AppIconKen", "AppIconAigis"]
     private func changeIcon(_ message: WKScriptMessage) {
-        guard let mode = (message.body as? NSNumber)?.intValue else { return }
-        wantedIcon = mode == 1 ? "AppIconKotone" : nil
+        guard let mode = (message.body as? NSNumber)?.intValue, icons.indices.contains(mode) else { return }
+        wantedIcon = icons[mode]
         iconTries = 5
         applyIcon()
     }
@@ -174,6 +179,15 @@ final class WebViewController: UIViewController, WKNavigationDelegate, WKUIDeleg
         app.setAlternateIconName(wantedIcon) { [weak self] error in
             guard error != nil else { return }
             DispatchQueue.main.async { self?.perform(#selector(WebViewController.applyIcon), with: nil, afterDelay: 1.5) }
+        }
+    }
+
+    // Widgets: P3RL draws their pictures and sends them one by one, each with the time from which it counts.
+    private func saveWidget(_ message: WKScriptMessage) {
+        guard let body = message.body as? [String: Any] else { return }
+        widgetQueue.async {
+            guard let kind = WidgetStore.save(body) else { return }
+            WidgetCenter.shared.reloadTimelines(ofKind: kind)
         }
     }
 
