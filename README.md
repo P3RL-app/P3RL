@@ -143,7 +143,7 @@ When you pick a profile picture, drag it to move and pinch or use the slider to 
 - **Menu:** it looks and moves like the game's pause menu. If the moving background flickers on your Android phone, turn it off in Menu → System → Config → Animation Settings → Menu Background Video.
 - **Announcements:** news and updates about the app
 - **Profile:** your picture, banner, name, @username, description, ranks, and your Friends, Followers and Following
-- **Social Link:** your friends as Social Links, with their Arcana and rank, including friends who don't use the app
+- **Social Link:** your friends as Social Links, with their Arcana and rank, including friends who don't use the app, in a list with the game's own scroll bar and cursor sound
 - **Messages:** chat with your friends
 - **Quests:** your requests and your streak
 - **History:** everything you logged, day by day
