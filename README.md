@@ -4,6 +4,8 @@ A fan-made phone app in the style of the Persona 3 Reload social stats screen. D
 
 Open it here: https://p3rl-app.github.io/P3RL/
 
+There is a Persona 5 Royal version too, with the same account and friends: https://p3rl-app.github.io/P5RL/
+
 ## ✅ Works on iPhone and Android
 
 | Device | From the website | App file |
@@ -102,6 +104,13 @@ Menu → System → Config → Game System Settings → Difficulty sets how many
 | Hard | 4830 | 2100 | 1680 | about 4 years |
 
 You can switch any time. Your points always stay, only your levels change. Friends see your difficulty on your profile.
+
+## 🔁 Mastery and Stats Fade
+
+Two switches in Config → Game System Settings. Both are off until you turn them on.
+
+- **Mastery:** when all three stats are at the top they start over, and your profile shows how many times you did it.
+- **Stats Fade:** a stat you leave alone for a week loses a point every day.
 
 ## 🎭 S.E.E.S. themes
 
