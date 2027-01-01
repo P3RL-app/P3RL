@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; script-src-elem 'self' 'sha256-lYQ7gopVaKTpFtgWJPxi4PDI69HzC5Wg28IsEN/0KHk=' 'sha256-m+yD10fmI+lNwnQE9L3yOFNtzf3ydBTcJJKpJYISlP0=' 'sha256-R+XbKZPT8OoIRPOVhzjPLCC8glj89OpzRnq0zCUX0es=' 'sha256-ueVQrh8cqXtBSP3+R70ZSxKyjB6vI6heKnxP7/9mel8=' https://cdn.jsdelivr.net/npm/firebase@10.12.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/ https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://p3rl-f2bd4.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src-attr 'none'; script-src-elem 'self' 'sha256-lYQ7gopVaKTpFtgWJPxi4PDI69HzC5Wg28IsEN/0KHk=' 'sha256-m+yD10fmI+lNwnQE9L3yOFNtzf3ydBTcJJKpJYISlP0=' 'sha256-R+XbKZPT8OoIRPOVhzjPLCC8glj89OpzRnq0zCUX0es=' 'sha256-/MxQmhsSIMtFLVFZ2nj59USPG9hbAoC8nWDs/tKxVHE=' https://cdn.jsdelivr.net/npm/firebase@10.12.2/ https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/ https://cdn.jsdelivr.net/npm/nsfwjs@4.2.1/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://p3rl-f2bd4.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com; object-src 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -4704,7 +4704,7 @@ const cKey=(b,l,r)=>{const m={...r};for(const k of new Set([...Object.keys(b),..
 const cOl=o=>cJ({...o,av:(o.av||'').length});   /* links are compared without their picture */
 const cBase=(m,u)=>({...JSON.parse(JSON.stringify(m)),ol:Object.fromEntries((m.ol||[]).map(o=>[o.id,cOl(o)])),u$:u});
 /* b = last known online save, l = this phone, r = online now */
-function cMerge(b,l,r){const lost=b.ts&&r.ts&&!r.ts.includes(b.t)&&r.ts[0]<b.t;   /* saved over this phone's last save without having seen it: everything in there counts as new again */
+function cMerge(b,l,r){const z=b.ts&&b.ts[b.ts.length-1],lost=z&&r.ts&&!r.ts.includes(z)&&r.ts[0]<z;   /* saved over the last P3RL save this phone knows without having seen it: everything in there counts as new again. Not b.t: after only loading, that is P5RL's save, which is never in ts */
  if(lost)b={p:{...b.p},h:b.h,fd:b.fd,rv:{_p5:(b.rv||{})._p5}};
  const m={...r},ob=v=>v&&typeof v=='object'&&!Array.isArray(v),was=k=>cJ(b[k])!=cJ(l[k]),now=k=>r[k]!==undefined&&cJ(b[k])!=cJ(r[k]);
  for(const k in l){if(['p','h','ol'].includes(k))continue;if(r[k]===undefined||was(k)&&!now(k))m[k]=l[k];
@@ -4765,7 +4765,7 @@ async function cloudUse(ref){if(S.cb&&S.cb.u$==ref.id){CREF=ref;cloudPush(2);set
 /* ---- Google sign-in (Firebase) - only on the published GitHub site ---- */
 const FBC={apiKey:"AIzaSyDJv57ZTUQzcPfAPHQDe4sg1izlg7lxVew",authDomain:"p3rl-f2bd4.firebaseapp.com",projectId:"p3rl-f2bd4",storageBucket:"p3rl-f2bd4.firebasestorage.app",messagingSenderId:"468458530384",appId:"1:468458530384:web:d4a160a4b832c679d8d355"};
 const FB_ON=/github\.io$/.test(location.hostname)||/[?&]fbtest\b/.test(location.search);
-var APPVER='2027.01.01-0810';
+var APPVER='2027.01.01-0824';
 /* auto-update: phones (especially home-screen apps) keep an old copy of the page. Check version.txt on open and when coming back to the app; if a newer version is online, reload it */
 function updCheck(){if(!/github\.io$/.test(location.hostname)||APPVER=='dev')return;fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!v||v==APPVER)return;
  const k='p3upd';let last='';try{last=sessionStorage.getItem(k)||''}catch(e){}if(last==v)return;try{sessionStorage.setItem(k,v)}catch(e){}
